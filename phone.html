@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="bg"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#060609"><link rel="apple-touch-icon" href="icon-192.png">
+<title>YORDANOWZ CAM STUDIO</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik+Wet+Paint&family=Inter:wght@500;700;900&family=Russo+One&family=Dela+Gothic+One&display=swap" rel="stylesheet">
+<style>
+:root{--a:#dc2626;--b:#111116;--l:#27272f;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+body{background:#060609;color:#fff;font:600 13px Inter,system-ui,sans-serif}
+header{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding:12px 24px;border-bottom:1px solid var(--l)}
+h1{font-size:16px}h1 span{color:var(--a)}
+main{display:grid;grid-template-columns:400px 1fr;gap:16px;padding:16px}
+@media(max-width:850px){main{grid-template-columns:1fr}}
+section{background:#0b0b0f;border:1px solid var(--l);border-radius:10px;padding:12px}
+h2{font-size:12px;color:#9ca3af;text-transform:uppercase;margin:14px 0 8px}
+.g{display:grid;grid-template-columns:repeat(var(--n,3),1fr);gap:6px}
+button,input,.file{background:var(--b);color:#fff;border:1px solid var(--l);border-radius:6px;padding:7px 8px;font:inherit;cursor:pointer;min-width:0;text-align:center}
+button.on{background:var(--a)}
+b{display:block;font-size:18px}
+.c{border-left:3px solid var(--a);background:var(--b);padding:7px;border-radius:6px}
+input[type=range]{width:100%;accent-color:var(--a);padding:0}
+input[type=file]{display:none}
+canvas{display:block;width:100%;max-width:640px;margin:0 auto 10px;background:repeating-conic-gradient(#15151a 0 25%,#0d0d11 0 50%) 0 0/20px 20px}
+nav{display:flex;flex-wrap:wrap;gap:6px}.f{display:grid;gap:6px}.f input,.f select{width:100%;text-align:left;background:var(--b);color:#fff;border:1px solid var(--l);border-radius:6px;padding:7px}
+[hidden]{display:none!important}
+body.ov{background:transparent}.ov header,.ov #side,.ov #bar,.ov #msg{display:none}.ov main{display:block;padding:0}.ov section{border:0;background:none;padding:0}.ov canvas{background:none;max-width:none;width:100vw;height:100vh;object-fit:contain;margin:0}
+header{background:#0b0b0f;letter-spacing:.02em}button:hover{border-color:var(--a)}:focus-visible{outline:2px solid var(--a)}
+#gallery{align-items:start;max-height:220px;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:6px;margin-top:12px}#gallery figure{cursor:pointer;border:2px solid transparent;border-radius:6px;padding:4px}#gallery figure.sel{border-color:var(--a)}#gallery img{width:100%;display:block}#gallery figcaption{display:none;white-space:pre-wrap;color:#d1d5db;font-weight:500;margin-top:6px}
+.f textarea{background:var(--b);color:#fff;border:1px solid var(--l);border-radius:6px;padding:7px;font:inherit}footer{text-align:center;color:#6b7280;padding:20px}.ov footer,.ov #gallery{display:none}
+#cv{max-height:75vh;object-fit:contain}.ov #cv{max-height:none}
+@media(max-width:850px){header{padding:8px}#tabs{width:100%;flex-wrap:nowrap;overflow-x:auto}#tabs button{flex:none}header .g{grid-template-columns:repeat(4,1fr)!important;width:100%}main{display:flex;flex-direction:column-reverse;padding:8px;gap:8px}button,select,.file,input:not([type=range]){min-height:44px;font-size:16px!important}#cv{max-height:55vh}#camx{grid-template-columns:1fr 1fr!important}}
+.ov footer,.ov #tools{display:none!important}#t9{line-height:1.6;font-weight:500}.f input[type=checkbox]{width:18px;min-height:18px;margin-right:8px;vertical-align:middle}
+#start{position:fixed;inset:0;z-index:20;background:#000;display:flex;flex-direction:column;overflow:auto;font-family:"Dela Gothic One",Impact,sans-serif}
+#start[hidden],.ov #start,.ov #back,#start:not([hidden])~#back{display:none}
+#back{position:fixed;left:16px;bottom:16px;z-index:19;background:#ffe600;color:#000;border:4px solid #000;box-shadow:6px 6px 0 #ff2a2a;border-radius:0;padding:14px 22px;font:900 18px "Dela Gothic One",Impact,sans-serif}
+#start button{border-radius:0;cursor:pointer;font-family:inherit}#start .top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:14px 24px}
+#start h1{font-size:clamp(34px,6vw,86px);line-height:.95;color:#fff}#start h1 em{font-style:normal;color:#ff2a2a}
+#start .top button{background:#fff;color:#000;border:4px solid #fff;box-shadow:8px 8px 0 #ff2a2a;padding:14px 20px;font-size:15px}
+#start .tape{background:#ffe600;color:#000;white-space:nowrap;overflow:hidden;transform:rotate(-1.2deg) scale(1.03);border:4px solid #000;flex:none}#start .tape p{display:inline-block;font-size:22px;padding:6px 0;animation:tape 30s linear infinite}@keyframes tape{to{transform:translateX(-33.33%)}}
+#start nav{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(190px,1fr);gap:8px;padding:12px 8px 8px}
+#start nav button{position:relative;overflow:hidden;text-align:left;border:0;padding:20px;color:#000;background:#53fc18;display:flex;flex-direction:column;justify-content:flex-end;transition:transform .12s}
+#start nav button:nth-child(2){background:#ff2a2a}#start nav button:nth-child(3){background:#2457ff;color:#fff}#start nav button:nth-child(4){background:#ff2bd6}
+#start nav span{position:relative;font-size:clamp(34px,6.5vw,104px);line-height:1;text-transform:uppercase}#start nav small{position:relative;font:900 15px Inter,system-ui,sans-serif;text-transform:uppercase}
+#start nav img{position:absolute;right:-20px;top:14px;width:52%;max-height:70%;object-fit:contain;transform:rotate(7deg);filter:drop-shadow(10px 10px 0 #000);transition:transform .15s}
+#start nav button:nth-child(5){grid-column:1/-1;background:#ffe600;min-height:130px}#start nav button:hover,#start nav button:focus-visible{transform:scale(.975);outline:6px solid #fff;outline-offset:-6px}#start nav button:hover img{transform:rotate(-3deg) scale(1.15)}
+@media(max-width:700px){#start nav{grid-template-columns:1fr}#start nav img{width:44%}}
+@media(prefers-reduced-motion:reduce){#start *{animation:none!important;transition:none!important}}
+#tabs svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;flex:none;margin-right:10px;vertical-align:middle}
+@media(min-width:1000px){body:not(.ov){padding-left:220px}#tabs{position:fixed;left:0;top:0;bottom:0;width:220px;flex-direction:column;flex-wrap:nowrap;gap:2px;padding:14px 10px;background:#0b0b0f;border-right:1px solid var(--l);z-index:5;overflow:auto}#tabs button{text-align:left;background:none;border-color:transparent;padding:11px 12px;display:flex;align-items:center}#tabs button[hidden]{display:none}#tabs button.on{background:var(--a)}#back{left:236px}.ov #tabs{display:none}}
+details{border-top:1px solid var(--l)}summary{cursor:pointer;padding:12px 0;font-size:12px;color:#cbd5e1;text-transform:uppercase}details>.f{padding-bottom:12px}
+@media(max-width:600px){#side .g{grid-template-columns:repeat(2,minmax(0,1fr))!important}#side .g>*{overflow-wrap:anywhere}#msg{left:12px;right:12px;bottom:90px!important}html,body{overflow-x:hidden}}
+#msg:not(.show){display:none}#msg{position:fixed;right:16px;bottom:16px;z-index:30;max-width:360px;background:#fff;color:#111!important;padding:14px 18px;border-left:6px solid var(--a);box-shadow:0 8px 24px #0008;margin:0!important}
+</style></head><body>
+<header><h1>■ YORDANOWZ <span>CAM STUDIO</span></h1>
+<nav id="tabs"></nav><div class="g" style="--n:8"><button id="homeb">Начало</button><button id="lang">EN</button><button id="zip">Свали всичко (ZIP)</button><button id="gear">⚙ Инструменти</button><button id="undo">↶</button><button id="redo">↷</button><button id="chaos">Chaos</button><button data-k="theme" data-v="0">B/W/R</button><button data-k="theme" data-v="1">B/Gold/Purple</button><button data-k="theme" data-v="2">Къстъм</button><input type="color" id="c1" value="#00e5ff" aria-label="Основен цвят"><input type="color" id="c2" value="#ffffff" aria-label="Втори цвят"></div></header><div id="start" hidden><div class="top"><h1>YORDANOWZ<br><em>CAM STUDIO</em></h1><button data-go="all">Всички инструменти</button></div><div class="tape" aria-hidden="true"><p>YORDANOWZ ★ СТРИЙМ СТУДИО ★ ПАНЕЛИ ★ КАМЕРА ★ АЛЕРТИ ★ ИГРИ ★ YORDANOWZ ★ СТРИЙМ СТУДИО ★ ПАНЕЛИ ★ КАМЕРА ★ АЛЕРТИ ★ ИГРИ ★ YORDANOWZ ★ СТРИЙМ СТУДИО ★ ПАНЕЛИ ★ КАМЕРА ★ АЛЕРТИ ★ ИГРИ ★ </p></div><nav><button data-go="1"><img alt=""><span>Панели</span><small>за профила в Kick</small></button><button data-go="0"><img alt=""><span>Камера</span><small>рамка и цели за OBS</small></button><button data-go="4"><img alt=""><span>Алерти</span><small>follow, sub и чат</small></button><button data-go="7"><img alt=""><span>Игри</span><small>колело, томбола, анкета</small></button><button data-go="10"><span>Редактор</span><small>ваш дизайн от нулата</small></button></nav></div>
+<button id="back">← НАЗАД</button>
+<div id="tools" class="g" style="--n:4;padding:10px 24px" hidden><button id="full">Пълен екран</button><button id="snd2">Звуци при бутони: не</button><button id="psave">Запази проект</button><select id="hist" style="background:var(--b);color:#fff;border-radius:6px" aria-label="История"></select><input id="code" placeholder="Код на тема #111111,#222222" aria-label="Код на тема"><button id="share">Копирай темата</button><button id="use">Приложи кода</button><button id="wipe">Изчисти всичко</button></div>
+<main><section id="side"><div id="t0">
+<h2>Auto counters</h2>
+<div class="g" style="--n:4"><div class="c">Follows<b id="cf"></b></div><div class="c">Euro €<b id="ce"></b></div><div class="c">Alerts<b id="ca"></b></div><div class="c">Streak<b id="cs"></b></div></div>
+<div class="g" style="--n:2;margin-top:6px"><input type="number" id="gf" min="1" value="500" aria-label="Цел за последователи"><input type="number" id="ge" min="1" value="100" aria-label="Цел в евро"><button id="tf">Test Follow (+1)</button><button id="tg">Test Gift (+5€)</button><button id="ts">Test Sub (+3€)</button><button id="tr">Reset</button></div>
+<h2>Camera &amp; flip</h2>
+<div class="g" style="--n:4"><button id="cam">Включи камерите</button><button data-t="fx">Flip X</button><button data-t="fy">Flip Y</button><label class="file">IMG<input type="file" id="img" accept="image/*"></label><button data-t="safe">Safe Zone</button><button data-t="scan">Scanlines</button><button data-t="goals">Goals</button><button data-t="parts">Частици</button><button data-t="pure">Pure Mask</button><button data-t="under">Z: HUD</button></div>
+<select id="ncam" aria-label="Брой камери" style="width:100%;margin-top:6px;background:var(--b);color:#fff;padding:7px"><option value="1">Една камера</option><option value="2">Две камери</option></select><select id="dev1" aria-label="Камера 1" style="width:100%;margin-top:6px;background:var(--b);color:#fff;padding:7px"><option value="">Камера 1: по подразбиране</option></select><select id="dev2" aria-label="Камера 2" style="width:100%;margin-top:6px;background:var(--b);color:#fff;padding:7px" hidden><option value="">Камера 2: по подразбиране</option></select><select id="lay" aria-label="Подредба" style="width:100%;margin-top:6px;background:var(--b);color:#fff;padding:7px" hidden><option value="side">Една до друга</option><option value="pip">Малка в ъгъла</option><option value="vert">Вертикално</option><option value="diag">Диагонално</option><option value="free">Свободно (влачете)</option></select><div class="f" style="margin-top:6px"><select id="camk" aria-label="Коя камера настройвате" hidden><option value="0">Настройки: камера 1</option><option value="1">Настройки: камера 2</option></select><select id="cshape" aria-label="Форма на тази камера"><option value="">Обща форма</option></select><label><input type="checkbox" id="cown"> Свой цвят на рамката <input type="color" id="ccol" value="#00e5ff"></label><input id="cn" placeholder="Име на тази камера" aria-label="Име на камерата"><label>Увеличение<input type="range" id="cz" min="100" max="300" value="100"></label><label>Кадър ляво/дясно<input type="range" id="cpx" min="-50" max="50" value="0"></label><label>Кадър горе/долу<input type="range" id="cpanv" min="-50" max="50" value="0"></label><label>Яркост<input type="range" id="cbr" min="40" max="180" value="100"></label><label>Размер в свободна подредба<input type="range" id="csz" min="20" max="100" value="50"></label><label><input type="checkbox" id="cmir"> Огледало</label><div class="g" style="--n:2"><button id="swap">Размени камерите</button><button id="shotc">Снимка</button></div></div>
+<h2>24 shapes</h2><div class="g" id="shapes"></div>
+<h2>Frame &amp; anim</h2><div class="g" style="--n:4" id="frames"></div><div class="g" id="anims" style="margin-top:6px"></div>
+<input id="cname" placeholder="Име под камерата" aria-label="Име под камерата" style="width:100%;margin-top:6px"><select id="cfl" aria-label="Филтър" style="width:100%;margin-top:6px;background:var(--b);color:#fff;padding:7px"><option value="none">Без филтър</option><option value="grayscale(1)">Черно-бяло</option><option value="sepia(.8)">Сепия</option><option value="saturate(1.8) contrast(1.1)">Ярко</option><option value="blur(8px)">Замъглено</option></select>
+<h2>Geometry &amp; 3D tilt</h2><div id="sliders"></div></div>
+<div id="t1" class="f" hidden><select id="kind1"><option>Панел</option><option>Лого</option></select><input id="title" value="ЗА МЕН" aria-label="Заглавие"><input id="sub" value="" aria-label="Подзаглавие на логото" placeholder="Подзаглавие на логото">
+<div id="pe" class="f"><div class="g"><input type="color" id="k0" aria-label="Цвят 1"><input type="color" id="k1" aria-label="Цвят 2"><input type="color" id="k2" aria-label="Цвят 3"></div>
+<textarea id="desc" rows="4" placeholder="Текст под панела"></textarea><button id="cpy">Копирай текста</button>
+<label class="file">Картинка за панела<input type="file" id="pimg" accept="image/*"></label><button id="noimg">Махни картинката</button>
+<button id="new">+ Нов панел</button><button id="del">Изтрий панела</button><button id="all">Свали всички панели</button></div></div>
+<div id="t2" class="f" hidden><select id="kind2"><option>Starting Soon</option><option>Be Right Back</option><option>Stream Ending</option><option>Offline</option><option>Match</option></select><input id="ta" value="ОТБОР А" aria-label="Отбор А"><input id="sa" type="number" value="0" aria-label="Точки А"><input id="tb" value="ОТБОР Б" aria-label="Отбор Б"><input id="sb" type="number" value="0" aria-label="Точки Б"><input id="mins" type="number" value="5" aria-label="Минути до старта"><button id="timer">Старт на таймера</button><input id="stitle" placeholder="Свое заглавие" aria-label="Заглавие на екрана"><input id="ssub" value="" aria-label="Подзаглавие на екрана"><label class="file">Фон<input type="file" id="bg" accept="image/*"></label></div>
+<div id="t4" class="f" hidden><select id="kind4"><option>Алерти</option><option>Голове</option><option>Чат</option></select>
+<h2>Стил</h2><select id="st"><option>Неон панел</option><option>Неон</option><option>Стъкло</option><option>Плътен</option><option>Градиент</option></select><select id="fo"><option>Inter</option><option>Russo One</option><option>Rubik Wet Paint</option><option>Impact</option></select><select id="anim2"><option>Zoom</option><option>Плъзгане</option><option>Подскачане</option></select><select id="snd"><option>Със звук</option><option>Без звук</option></select><input id="fs" type="number" min="14" max="34" value="20" aria-label="Размер на шрифта в чата">
+<h2>Алерти ({name} = име, {x} = брой)</h2><input id="af" value="{name} те последва!" aria-label="Follow алерт"><input id="as" value="{name} се абонира!" aria-label="Sub алерт"><input id="ad" value="{name} дари {x}!" aria-label="Donate алерт"><input id="ar" type="hidden" value="{name} прави raid с {x} души!" aria-label="Raid алерт"><input id="sec" type="number" min="2" value="5" aria-label="Секунди на екран">
+<div class="g" style="--n:4"><button data-al="af">Follow</button><button data-al="as">Sub</button><button data-al="ad">Donate</button><button data-al="ar" hidden>Raid</button></div>
+<h2>Голове (име|сега|цел)</h2><textarea id="gl" rows="5">Последователи|0|500
+Subs|0|50
+Дарения €|0|100
+KICKs|0|1000</textarea></div>
+<div id="t5" class="f" hidden><select id="ek"><option>Емоте</option><option>Sub значка</option></select><input id="et" value="😎" aria-label="Емоджи или букви" placeholder="Емоджи или букви"><label class="file">Картинка<input type="file" id="ei" accept="image/*"></label><button id="ex">Махни картинката</button><button id="ecut">Махни фона</button><label>Мащаб<input type="range" id="ez" min="50" max="200" value="100"></label><select id="eb"><option>Без фон</option><option>Кръг</option><option>Щит</option><option>Звезда</option></select><input id="em" type="number" min="0" placeholder="Месеци (за значка)" aria-label="Месеци"><button id="es">Свали 500, 112, 56 и 28 px</button></div>
+<div id="t6" class="f" hidden><select id="tm"><option>Отброяване</option><option>Хронометър</option><option>Часовник</option></select><input id="tmin" type="number" min="0" value="10" aria-label="Минути"><input id="tlab" value="Започваме след" aria-label="Надпис"><div class="g"><button id="go">Старт</button><button id="pa">Пауза</button><button id="rs">Нулирай</button></div></div>
+<div id="t7" class="f" hidden><input id="find" type="search" placeholder="Търси шаблон..." aria-label="Търсене на шаблон"><select id="xk" aria-label="Шаблон"></select><input id="xt" value="МОЯТ СТРИЙМ" aria-label="Заглавие"><input id="xs" value="Последвайте канала" aria-label="Подзаглавие"><textarea id="xl" rows="8" aria-label="Списък, по един на ред">Kick: вашият-канал
+Discord: вашият-сървър
+TikTok: вашият-профил
+Instagram: вашият-профил</textarea><label class="file">Картинка<input type="file" id="xi" accept="image/*"></label><input id="xm" type="number" min="1" value="120" aria-label="Минути за прогрес лентата" placeholder="Минути (прогрес)"><button id="xa">Действие</button><button id="xc">Копирай текста</button><h2>Цветови теми (29)</h2><div class="g" id="th"></div></div>
+<div id="t8" class="f" hidden><p>Хванете и влачете елементите върху сцената, за да ги наредите.</p><label><input type="checkbox" id="v0" checked> Камера рамка</label><label><input type="checkbox" id="v1" checked> Чат</label><label><input type="checkbox" id="v2" checked> Алерт</label><label><input type="checkbox" id="v3" checked> Долна лента</label><button id="sr">Върни по подразбиране</button></div>
+<div id="t9" class="f" hidden></div>
+<div id="t10" class="f" hidden><h2>Шаблони</h2><div class="g"><button data-tpl="banner">Банер</button><button data-tpl="thumb">Миниатюра</button><button data-tpl="offline">Офлайн екран</button></div><select id="edsize" aria-label="Размер на платното"><option value="1280x720">1280×720</option><option value="1920x1080">1920×1080</option><option value="1080x1080">1080×1080</option><option value="1080x1920">1080×1920</option><option value="640x200">640×200 панел</option><option value="1200x480">1200×480 банер</option><option value="960x540">960×540</option><option value="2560x1440">2560×1440</option><option value="1080x1350">1080×1350</option></select>
+<div class="g"><button data-add="text">+ Текст</button><label class="file">+ Картинка<input type="file" id="edimg" accept="image/*"></label><button data-add="rect">+ Квадрат</button><button data-add="circle">+ Кръг</button><button data-add="star">+ Звезда</button><button data-add="heart">+ Сърце</button><button data-add="line">+ Линия</button><button data-add="arrow">+ Стрелка</button></div>
+<div class="g" style="--n:2"><label>Фон <input type="color" id="edbg" value="#101018"></label><label><input type="checkbox" id="edclear"> Прозрачен фон</label></div>
+<h2>Избран елемент</h2><input id="edtext" placeholder="Текст или емоджи" aria-label="Текст"><div class="g" style="--n:2"><label>Цвят <input type="color" id="edcolor" value="#ffffff"></label><select id="edfont" aria-label="Шрифт"><option>Russo One</option><option>Inter</option><option>Rubik Wet Paint</option><option>Dela Gothic One</option><option>Impact</option></select></div>
+<label>Размер<input type="range" id="edscale" min="5" max="400" value="100"></label><label>Завъртане<input type="range" id="edrot" min="-180" max="180" value="0"></label><label>Плътност<input type="range" id="edop" min="10" max="100" value="100"></label>
+<div class="g"><button id="edup">Напред</button><button id="eddown">Назад в слоя</button><button id="eddup">Копирай</button><button id="eddel">Изтрий</button><button id="edundo">Отмени</button><button id="ednew">Ново платно</button></div>
+<h2>Контур и сянка</h2><label>Контур<input type="range" id="edout" min="0" max="20" value="0"></label><label>Цвят на контура <input type="color" id="edoc" value="#000000"></label><label>Сянка<input type="range" id="edsh" min="0" max="60" value="0"></label>
+<h2>Ефекти</h2><label>Яркост<input type="range" id="fxbr" min="20" max="200" value="100"></label><label>Контраст<input type="range" id="fxco" min="20" max="200" value="100"></label><select id="fxtone" aria-label="Тон"><option value="">Нормални цветове</option><option value="grayscale(1)">Черно-бяло</option><option value="sepia(1)">Сепия</option></select><label>Замъгляване<input type="range" id="fxbl" min="0" max="30" value="0"></label><label>Пикселизация<input type="range" id="fxpx" min="0" max="40" value="0"></label><label>Неоново сияние<input type="range" id="fxneon" min="0" max="60" value="0"></label><label>Глич<input type="range" id="fxgl" min="0" max="30" value="0"></label><div class="g"><label><input type="checkbox" id="fxmir"> Огледално</label><label><input type="checkbox" id="fxcir"> Кръгла маска</label><label><input type="checkbox" id="fxnoise"> Филмов шум</label></div><label><input type="checkbox" id="fxduo"> Двуцветен филтър</label><div class="g" style="--n:2"><input type="color" id="fxd1" value="#1e1b4b" aria-label="Тъмен цвят"><input type="color" id="fxd2" value="#f472b6" aria-label="Светъл цвят"></div><h2>Извит текст и изрязване</h2><label>Извивка на текста<input type="range" id="fxcurve" min="-180" max="180" value="0"></label><label>Изрежи отляво %<input type="range" id="fxcl" min="0" max="45" value="0"></label><label>Изрежи отдясно %<input type="range" id="fxcr" min="0" max="45" value="0"></label><label>Изрежи отгоре %<input type="range" id="fxct" min="0" max="45" value="0"></label><label>Изрежи отдолу %<input type="range" id="fxcb" min="0" max="45" value="0"></label><button id="edlock">Заключи / отключи</button>
+<h2>Подравняване</h2><div class="g"><button id="edcx">Център ↔</button><button id="edcy">Център ↕</button><button id="edcc">В средата</button></div>
+<h2>Проект</h2><div class="g" style="--n:2"><button id="edexp">Запази като файл</button><label class="file">Отвори проект<input type="file" id="edopen" accept=".json"></label></div>
+<h2>Махане на фон</h2><label>Чувствителност<input type="range" id="edtol" min="5" max="120" value="40"></label><div class="g" style="--n:2"><button id="edcut">Махни фона</button><button id="edorig">Върни оригинала</button></div></div>
+<div id="t3" class="f" hidden><input id="nm" value="" placeholder="Вашето име" aria-label="Име"><input id="h1" value="" placeholder="kick.com/вашият-канал" aria-label="Kick"><input id="h2" value="" placeholder="вашият-сайт.com" aria-label="Сайт"><select id="cl"><option>Център</option><option>Ляво с аватар</option><option>Неонова решетка</option></select><input id="tag" value="Стриймър | Gaming | Контент" aria-label="Слоган"><input id="dc" placeholder="Discord" aria-label="Discord"><input id="ig" placeholder="Instagram" aria-label="Instagram"><input id="yt" placeholder="YouTube" aria-label="YouTube"><input id="tt" placeholder="TikTok" aria-label="TikTok"><label class="file">Аватар / лого<input type="file" id="av" accept="image/*"></label><h2>Bridge: Kick</h2><input id="chan" placeholder="https://вашия-мост/events?key=..." aria-label="Адрес на Kick моста"><div class="g" style="--n:2"><button id="link">Свържи</button><button id="unlink">Прекъсни</button></div><div id="log" role="log" style="height:150px;overflow:auto;background:#000;border:1px solid var(--l);border-radius:6px;padding:8px;font-weight:500">Няма събития.</div><h2>Настройки</h2><button id="exp">Изнеси preset (JSON)</button><label class="file">Внеси preset<input type="file" id="imp" accept=".json"></label></div>
+</section><section>
+<canvas id="cv" width="1080" height="1080"></canvas>
+<div id="bar"><div class="g" style="--n:2;margin-bottom:6px"><select id="fmt" aria-label="Формат" style="background:var(--b);color:#fff;border:1px solid var(--l);border-radius:6px;padding:7px"><option>PNG</option><option>WEBP</option><option>GIF</option></select><button id="png">Свали</button></div><div class="g" id="camx" style="--n:5"><button id="mask">PNG Mask</button><button id="over">PNG Overlay</button><button id="src">Browser Source HTML</button><button id="css">Copy CSS</button><button id="save">Save Preset</button></div></div>
+<button id="obs" hidden style="width:100%;margin-top:6px">Browser Source за OBS</button><div id="gallery" hidden></div><div id="sizes" style="display:flex;gap:16px;align-items:flex-end;justify-content:center;flex-wrap:wrap;margin-top:10px" hidden></div>
+<div id="out" style="text-align:center;margin-top:10px"></div>
+<p id="msg" role="status" style="margin-top:8px;color:#9ca3af"></p>
+</section></main><footer>© 2026 YORDANOWZ CAM STUDIO. Всички права запазени. Версия 1.2.0</footer>
+<script>
+const SRC=document.documentElement.outerHTML,PRESET=/*PRESET*/null;
+const $=id=>document.getElementById(id),cv=$('cv');let ctx=cv.getContext('2d');
+const def={shape:'squircle',frame:'Double',anim:'Static',theme:0,radius:35,glow:24,vig:25,tx:0,ty:0,fx:false,fy:false,safe:false,scan:false,goals:true,pure:false,under:false,parts:false,dual:false};
+let S={...def};try{S={...def,...JSON.parse(localStorage.getItem('ycs'))}}catch(e){}
+if(PRESET){S={...def,...PRESET.S};$('gf').value=PRESET.gf;$('ge').value=PRESET.ge;$('chan').value=PRESET.chan}
+let hist=[JSON.stringify(S)],hi=0,pic=null,video=null,video2=null,n={f:0,e:0,a:0,s:0};
+const P=s=>s.split(' ').map(p=>p.split(',').map(v=>v/50-1));
+const poly={cross:'33,0 67,0 67,33 100,33 100,67 67,67 67,100 33,100 33,67 0,67 0,33 33,33',crown:'0,15 27,45 50,0 73,45 100,15 90,100 10,100',bubble:'0,0 100,0 100,80 45,80 20,100 25,80 0,80',tech:'8,0 92,0 100,8 100,70 90,80 90,100 10,100 0,90 0,30 8,22',slant:'18,0 100,0 82,100 0,100',trapezoid:'18,0 82,0 100,100 0,100',chamfer:'15,0 85,0 100,15 100,85 85,100 15,100 0,85 0,15',hex:'25,3 75,3 100,50 75,97 25,97 0,50',octagon:'29,0 71,0 100,29 100,71 71,100 29,100 0,71 0,29',pentagon:'50,0 100,38 81,100 19,100 0,38',triangle:'50,2 100,96 0,96',diamond:'50,0 100,50 50,100 0,50',shield:'50,0 100,14 94,66 76,86 50,100 24,86 6,66 0,14',ticket:'0,10 100,10 100,38 92,42 89,50 92,58 100,62 100,90 0,90 0,62 8,58 11,50 8,42 0,38',star:'50,0 62,35 98,35 69,57 79,95 50,72 21,95 31,57 2,35 38,35'};
+const names=['squircle','rounded','portrait','tech','asym','circle','pill','arch','leaf','slant','trapezoid','chamfer','hex','octagon','pentagon','triangle','diamond','shield','ticket','star','heart','cross','crown','bubble'];
+function box(w,h,r){const out=[];[[1,-1,-90],[1,1,0],[-1,1,90],[-1,-1,180]].forEach(([x,y,a],i)=>{const q=r[i]*Math.min(w,h);for(let d=0;d<=90;d+=6){const t=(a+d)*Math.PI/180;out.push([x*(w-q)+q*Math.cos(t),y*(h-q)+q*Math.sin(t)])}});return out}
+function points(){const s=S.shape,r=S.radius/100,all=v=>[v,v,v,v];
+if(poly[s])return P(poly[s]);
+if(s==='rounded')return box(1,1,all(r*.6));
+if(s==='portrait')return box(.66,1,all(r));
+if(s==='pill')return box(1,.55,all(1));
+if(s==='arch')return box(.78,1,[1,r*.3,r*.3,1]);
+if(s==='asym')return box(1,1,[r*1.4,r*.2,r*1.4,r*.2]);
+if(s==='leaf')return box(1,1,[0,1,0,1]);
+return [...Array(120)].map((_,i)=>{const t=i/120*2*Math.PI,c=Math.cos(t),q=Math.sin(t);
+if(s==='circle')return[c,q];
+if(s==='heart')return[q**3,-(13*c-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))/17];
+const e=.15+(1-r)*.45;return[Math.sign(c)*Math.abs(c)**e,Math.sign(q)*Math.abs(q)**e]})}
+function screen(k=1){const ax=S.ty*Math.PI/180,ay=S.tx*Math.PI/180;
+return points().map(([x,y])=>{x*=k;y*=k;const z=x*Math.sin(ax)+y*Math.sin(ay),p=3/(3+z);return[540+x*Math.cos(ax)*p*400,590+y*Math.cos(ay)*p*400]})}
+function path(c,pts){c.beginPath();pts.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.closePath()}
+let ovr=null;const cc=k=>{S.c=S.c||[{},{}];return S.c[k]},cols=()=>ovr&&ovr.col?[ovr.col,'#ffffff']:S.theme==2?[$('c1').value,$('c2').value]:S.theme?['#eab308','#9333ea']:['#dc2626','#ffffff'];
+const dbl=document.createElement('canvas');dbl.width=dbl.height=1080;
+function renderCam(c,k,mode,t){const o=cc(k),shape=S.shape,main=video;S.shape=o.shape||shape;if(k)video=video2;ovr={...o,name:o.name||(S.dual?'':$('cname').value)};
+try{draw1(c,mode,t)}finally{S.shape=shape;video=main;ovr=null}}
+const lay2=document.createElement('canvas');lay2.width=lay2.height=1080;
+function camRects(){const l=$('lay').value;if(l==='free'){S.pos=S.pos||[{x:0,y:270,s:540},{x:540,y:270,s:540}];return S.pos}
+return{side:[[0,270,540],[540,270,540]],vert:[[270,0,540],[270,540,540]],pip:[[0,0,1080],[640,640,430]],diag:[[0,0,1080],[0,0,1080]]}[l].map(([x,y,s])=>({x,y,s}))}
+function draw(c=ctx,mode='view',t=0){
+if(!S.dual)return renderCam(c,0,mode,t);
+const goalsOn=S.goals;S.goals=false;c.clearRect(0,0,1080,1080);if(mode==='mask'){c.fillStyle='#000';c.fillRect(0,0,1080,1080)}
+camRects().forEach((r,k)=>{const layer=k?lay2:dbl;renderCam(layer.getContext('2d'),k,mode,t);c.save();if(mode==='mask')c.globalCompositeOperation='lighten';
+if($('lay').value==='diag'){c.beginPath();if(k){c.moveTo(1080,0);c.lineTo(1080,1080);c.lineTo(0,1080)}else{c.moveTo(0,0);c.lineTo(1080,0);c.lineTo(0,1080)}c.clip()}
+c.drawImage(layer,r.x,r.y,r.s,r.s);c.restore()});
+S.goals=goalsOn;if(mode!=='mask'){ovr={name:''};goals(c,cols()[0]);ovr=null}}
+function draw1(c,mode,t){
+c.clearRect(0,0,1080,1080);const pts=screen(),[a,b]=cols();
+if(mode==='mask'||(S.pure&&mode==='view')){c.fillStyle='#000';c.fillRect(0,0,1080,1080);path(c,pts);c.fillStyle='#fff';c.fill();return}
+if(S.under)goals(c,a);
+c.save();path(c,pts);c.clip();
+const m=mode==='view'&&(video||pic);
+if(m){const w=m.videoWidth||m.width,h=m.videoHeight||m.height,k=Math.max(800/w,800/h);c.save();c.translate(540,590);c.scale(S.fx?-1:1,S.fy?-1:1);const flt=[$('cfl').value!=='none'?$('cfl').value:'',(ovr?.br??100)!==100?`brightness(${ovr.br/100})`:''].join(' ').trim();if(flt)c.filter=flt;if(ovr?.mir)c.scale(-1,1);const zz=(ovr?.z??100)/100;c.scale(zz,zz);c.translate((ovr?.px??0)*8,(ovr?.py??0)*8);c.drawImage(m,-w*k/2,-h*k/2,w*k,h*k);c.restore()}
+const v=c.createRadialGradient(540,590,200,540,590,560);v.addColorStop(0,'#0000');v.addColorStop(1,`rgba(0,0,0,${S.vig/100*2})`);c.fillStyle=v;c.fillRect(0,0,1080,1080);
+if(S.scan){c.fillStyle='#0004';for(let y=0;y<1080;y+=8)c.fillRect(0,y,1080,3)}
+c.restore();
+if(S.frame!=='None'){c.save();c.strokeStyle=a;c.shadowColor=a;c.shadowBlur=S.glow*(S.anim==='Pulse'?1+Math.sin(t/300)*.8:1);c.lineWidth=10;c.lineJoin='round';
+if(S.frame==='HUD')c.setLineDash([120,70]);
+if(S.anim==='Sweep'){c.setLineDash([300,90]);c.lineDashOffset=-t/4}
+if(S.frame==='RGB'){const g=c.createConicGradient(t/600,540,590);[0,60,120,180,240,300,360].forEach(h=>g.addColorStop(h/360,`hsl(${h} 100% 55%)`));c.strokeStyle=g;c.shadowColor=`hsl(${t/15%360} 100% 55%)`;c.lineWidth=16}
+if(S.frame==='Fire'){c.strokeStyle='#ff6a00';c.shadowColor='#ff2a00';c.shadowBlur=45}
+if(S.frame==='Dash'){c.setLineDash([40,26]);c.lineDashOffset=-t/20}
+path(c,pts);c.stroke();
+if(S.frame==='Fire'){c.shadowBlur=0;pts.forEach(([x,y],i)=>{for(let j=0;j<(pts.length<30?1:1);j++){const q=(t/600+i*.37)%1;c.globalAlpha=1-q;c.fillStyle=q<.4?'#ffd000':'#ff4d00';c.beginPath();c.arc(x+Math.sin(i+t/200)*8,y-q*60,12*(1-q),0,7);c.fill()}});c.globalAlpha=1}
+if(S.frame==='Double'){c.strokeStyle=b;c.lineWidth=3;path(c,screen(.95));c.stroke()}c.restore()}
+if(S.parts){const all=screen(1.08);for(let i=0;i<40;i++){const [x,y]=all[(i*7)%all.length],q=(t/1500+i*.13)%1;c.globalAlpha=1-q;c.fillStyle=i%2?a:b;c.beginPath();c.arc(x+Math.sin(i*9+t/500)*30,y-q*90,6,0,7);c.fill()}c.globalAlpha=1}
+if(!S.under)goals(c,a);
+if(S.safe&&mode==='view'){c.strokeStyle='#22c55e';c.lineWidth=3;c.strokeRect(54,54,972,972)}}
+function goals(c,a){const nm=ovr?ovr.name:$('cname').value;if(nm){c.fillStyle='#09090cee';c.fillRect(290,1000,500,66);c.fillStyle=a;c.fillRect(290,1062,500,6);c.fillStyle='#fff';c.font='900 38px system-ui';c.textAlign='center';c.textBaseline='alphabetic';c.fillText(nm,540,1046,470)}if(S.goals)[[n.f,+$('gf').value,'FOLLOWS',''],[n.e,+$('ge').value,'EURO GOAL','€']].forEach(([val,goal,label,u],i)=>{const y=40+i*54;c.fillStyle='#09090c';c.fillRect(190,y,700,42);c.fillStyle=a;c.globalAlpha=.55;c.fillRect(190,y,700*Math.min(1,val/(goal||1)),42);c.globalAlpha=1;c.strokeStyle=a;c.lineWidth=3;c.strokeRect(190,y,700,42);c.fillStyle='#fff';c.font='800 22px system-ui';c.textAlign='center';c.fillText(`${label}: ${val}${u}/${goal}${u}`,540,y+29)})}
+function ui(){document.querySelectorAll('[data-k]').forEach(e=>e.classList.toggle('on',String(S[e.dataset.k])===e.dataset.v));
+document.querySelectorAll('[data-t]').forEach(e=>e.classList.toggle('on',S[e.dataset.t]));
+document.querySelectorAll('[data-s]').forEach(e=>{e.value=S[e.dataset.s];e.previousElementSibling.textContent=e.dataset.l+': '+e.value});
+document.documentElement.style.setProperty('--a',cols()[0]);
+$('cf').textContent=n.f;$('ce').textContent=n.e+'€';$('ca').textContent=n.a;$('cs').textContent=n.s}
+function commit(){const j=JSON.stringify(S);if(j!==hist[hi]){hist=hist.slice(0,++hi);hist.push(j)}ui()}
+function group(id,key,list){list.forEach(v=>{const e=document.createElement('button');e.textContent=v;e.dataset.k=key;e.dataset.v=v;$(id).append(e)})}
+group('shapes','shape',names);group('frames','frame',['Double','Single','HUD','None','RGB','Fire','Dash']);group('anims','anim',['Static','Pulse','Sweep']);
+[['radius','Radius',0,100],['glow','Glow',0,80],['vig','Vignette',0,100],['tx','Tilt X',-40,40],['ty','Tilt Y',-40,40]].forEach(([k,l,min,max])=>$('sliders').insertAdjacentHTML('beforeend',`<label><span></span><input type="range" data-s="${k}" data-l="${l}" min="${min}" max="${max}"></label>`));
+document.querySelectorAll('[data-k]').forEach(e=>e.onclick=()=>{const k=e.dataset.k;S[k]=k==='theme'?+e.dataset.v:e.dataset.v;commit()});
+document.querySelectorAll('[data-t]').forEach(e=>e.onclick=()=>{S[e.dataset.t]=!S[e.dataset.t];commit()});
+document.querySelectorAll('[data-s]').forEach(e=>{e.oninput=()=>{S[e.dataset.s]=+e.value;ui()};e.onchange=commit});
+const step=d=>{if(hist[hi+d]){hi+=d;S=JSON.parse(hist[hi]);ui()}};$('undo').onclick=()=>step(-1);$('redo').onclick=()=>step(1);
+const rnd=a=>a[Math.random()*a.length|0];
+$('chaos').onclick=()=>{Object.assign(S,{shape:rnd(names),frame:rnd(['Double','Single','HUD']),anim:rnd(['Static','Pulse','Sweep']),theme:rnd([0,1]),radius:Math.random()*100|0,glow:Math.random()*60|0});commit()};
+const add=(f,e)=>{n.f+=f;n.e+=e;n.a++;n.s++;ui()};
+$('tf').onclick=()=>add(1,0);$('tg').onclick=()=>add(0,5);$('ts').onclick=()=>add(0,3);$('tr').onclick=()=>{n={f:0,e:0,a:0,s:0};ui()};
+const say=t=>$('msg').textContent=t;
+$('cam').onclick=()=>video?stopCams():startCams();
+function stopCams(){[video,video2].forEach(v=>v&&v.srcObject.getTracks().forEach(t=>t.stop()));video=video2=null;$('cam').classList.remove('on')}
+async function openCam(id){const v=document.createElement('video');v.muted=true;v.srcObject=await navigator.mediaDevices.getUserMedia({video:id?{deviceId:{exact:id}}:true});await v.play();return v}
+async function listCams(){try{const all=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='videoinput');['dev1','dev2'].forEach((id,n)=>{const e=$(id),cur=e.value;e.replaceChildren(new Option(`Камера ${n+1}: по подразбиране`,''),...all.map((d,i)=>new Option(d.label||'Камера '+(i+1),d.deviceId)));e.value=cur})}catch(e){}}
+async function startCams(){stopCams();const two=$('ncam').value==='2';try{video=await openCam($('dev1').value);$('cam').classList.add('on');await listCams();
+if(two){const used=video.srcObject.getVideoTracks()[0].getSettings().deviceId,other=[...$('dev2').options].map(o=>o.value).find(v=>v&&v!==used),id=$('dev2').value||other;if(!id)return say('Намерена е само една камера. Свържете втора и натиснете отново.');video2=await openCam(id);$('dev2').value=id}
+say(two?'Двете камери са включени.':'Камерата е включена.')}catch(e){say({NotAllowedError:'Достъпът до камерата е отказан. Разрешете го в настройките и опитайте пак.',NotFoundError:'Не е намерена камера. Проверете кабела.',NotReadableError:'Камерата е заета от друга програма, например OBS. Затворете я и опитайте пак.'}[e.name]||'Камерата не тръгна. Изключете я, включете я и опитайте пак.')}}
+$('img').onchange=e=>{const f=e.target.files[0];if(!f)return;const i=new Image();i.onload=()=>pic=i;i.src=URL.createObjectURL(f)};
+function png(mode){const c=document.createElement('canvas');c.width=c.height=1080;draw(c.getContext('2d'),mode);return c.toDataURL()}
+let lastU=null;
+function offer(u,name,type){if(lastU)URL.revokeObjectURL(lastU);lastU=u;const box=$('out'),p=document.createElement('p'),a=document.createElement('a');a.href=u;a.download=name;a.target='_blank';a.textContent='⬇ '+name;a.style.cssText='color:#60a5fa;font-size:16px';
+p.textContent='Ако не се свали сам: щракнете върху линка или с десен бутон върху картинката → „Запазване на изображението“.';box.replaceChildren(a,p);if(type.startsWith('image/')){const i=new Image();i.src=u;i.alt=name;i.style.cssText='max-width:320px;max-height:240px';box.append(i)}}
+function dl(name,url){const [head,body]=url.split(','),type=head.slice(5).split(';')[0],raw=head.includes('base64')?Uint8Array.from(atob(body),c=>c.charCodeAt(0)):decodeURIComponent(body);
+const u=URL.createObjectURL(new Blob([raw],{type})),a=document.createElement('a');a.href=u;a.download=name;a.style.display='none';document.body.append(a);a.click();a.remove();offer(u,name,type)}
+$('mask').onclick=()=>dl('mask.png',png('mask'));
+$('over').onclick=()=>dl('overlay.png',png('over'));
+const file=(name,text,type)=>dl(name,`data:${type};charset=utf-8,`+encodeURIComponent(text));
+const F=['kind2','ta','sa','tb','sb','mins','stitle','ssub','kind4','af','as','ad','ar','sec','gl','c1','c2','st','fo','anim2','snd','fs','cl','tag','dc','ig','yt','tt','nm','h1','h2','tm','tmin','tlab','xk','xt','xs','xl','cname','cfl','xm','lay'];
+let mode='cam',bg=null,av=null,queue=[],cur=null,chat=[];
+const preset=()=>({mode,v:F.map(i=>$(i).value),bg:bg&&bg.src,av:av&&av.src,xi:ximg&&ximg.src,S,gf:$('gf').value,ge:$('ge').value,chan:$('chan').value});
+$('obs').onclick=()=>$('src').onclick();
+$('src').onclick=()=>file('browser-source.html','<!doctype html>'+SRC.replace('/*PRESET*/null',()=>'/*PRESET*/'+JSON.stringify(preset()).replace(/</g,'\\u003c')),'text/html');
+$('css').onclick=async()=>{const t='clip-path: polygon('+screen().map(([x,y])=>`${(x/10.8).toFixed(1)}% ${(y/10.8).toFixed(1)}%`).join(', ')+');';try{await navigator.clipboard.writeText(t);say('CSS кодът е копиран.')}catch(e){say(t)}};
+$('save').onclick=()=>{try{localStorage.setItem('ycs',JSON.stringify(S));say('Настройките са запазени.')}catch(e){say('Браузърът не позволява запазване.')}};
+let tab=0,end=0,ws=null;
+['Cam & Auto Goals','Panels & Logos','Screens & Match','Card, Bridge & Export','Alerts, Goals & Chat','Emotes & Badges','Timer','Още','Сцена','Упътване','Редактор'].forEach((name,i)=>{const e=document.createElement('button');e.textContent=name;e.onclick=()=>{tab=i;mode=['cam','panel','screen','card','extra','emote','timer','more','scene','help','editor'][i];$('obs').hidden=i!==2&&i!==4&&i!==6&&i!==7;[0,1,2,3,4,5,6,7,8,9,10].forEach(j=>{$('t'+j).hidden=j!==i;$('tabs').children[j].classList.toggle('on',j===i)});$('camx').hidden=i>0;$('gallery').hidden=i!==1||$('kind1').value==='Лого';$('png').hidden=i===9};e.hidden=i===2||i===3;$('tabs').append(e)});
+$('tabs').children[0].click();
+function text(t,x,y,size,color,max){ctx.fillStyle=color;ctx.font=`900 ${size}px ${font()}`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(t,x,y,max)}
+const W='#ffffff',mk=(t,a,b=a,c=b,d='')=>({t,k:[a,b,c],d});
+let panels=[mk('ABOUT ME',W,'#ff00aa','#ff00aa','Здравейте! Аз съм ... и правя съдържание.'),mk('DISCORD','#0033ff'),mk('YOUTUBE','#ff0011'),mk('INSTAGRAM','#44ff00','#ffee00','#00aaff'),mk('TIKTOK','#ff0066','#00ffee',W),mk('DONATE','#22ff66',W),mk('ГРАФИК','#ffaa00',W,W,'Понеделник: 20:00\nСряда: 20:00\nСъбота: 19:00'),mk('ПРАВИЛА','#ff3333',W,W,'1. Уважавайте се.\n2. Без спам.'),mk('МОЕТО PC','#aa55ff',W),mk('СПОНСОР','#ffdd00',W)],sel=0;
+try{const x=JSON.parse(localStorage.getItem('ycp'));if(x&&x.length)panels=x}catch(e){}
+panels=panels.filter(p=>p.s!=='plan'&&p.t!=='ГРАФИК');
+const imgs=new Map(),keep=()=>{try{localStorage.setItem('ycp',JSON.stringify(panels))}catch(e){say('Няма място за запазване в браузъра.')}};
+const ph=p=>p.s==='plan'?940:200;
+function glow(c,col,blur){c.strokeStyle=col;c.shadowColor=col;c.shadowBlur=blur}
+function bolts(c,col,h){let r=7;const R=()=>(r=r*16807%2147483647)/2147483647;c.save();glow(c,col,18);for(let i=0;i<26;i++){let x=R()*640,y=i%2?R()*45:h-R()*45;c.lineWidth=1+R()*3;c.beginPath();c.moveTo(x,y);for(let j=0;j<6;j++){x+=R()*50-10;y+=R()*30-15;c.lineTo(x,y)}c.stroke()}c.restore()}
+function icon(c,k){c.save();c.translate(100,100);glow(c,c.strokeStyle,14);c.lineWidth=7;c.lineCap=c.lineJoin='round';c.beginPath();const o=(x,y,r)=>{c.moveTo(x+r,y);c.arc(x,y,r,0,7)};
+if(k==='ig'){c.roundRect(-45,-45,90,90,24);o(0,0,22);o(25,-25,3)}
+else if(k==='tt'){o(-14,22,22);c.moveTo(8,22);c.lineTo(8,-48);c.quadraticCurveTo(16,-18,40,-18)}
+else if(k==='money'){c.roundRect(-50,-30,100,60,8);o(0,0,17);o(-34,0,3);o(34,0,3)}
+else if(k==='dc'){c.moveTo(-28,-30);c.quadraticCurveTo(0,-42,28,-30);c.quadraticCurveTo(58,8,50,30);c.quadraticCurveTo(30,46,20,26);c.lineTo(-20,26);c.quadraticCurveTo(-30,46,-50,30);c.quadraticCurveTo(-58,8,-28,-30);o(-18,0,7);o(18,0,7)}
+else if(k==='tip'){c.roundRect(-30,-28,60,74,14);c.roundRect(-22,-46,44,14,4);o(-8,22,11);o(12,8,11)}
+else{o(-28,0,13);o(28,-32,13);o(28,32,13);c.moveTo(-16,-7);c.lineTo(16,-25);c.moveTo(-16,7);c.lineTo(16,25)}
+c.stroke();c.restore()}
+function neon(c,p){const col=p.k[0],h=ph(p),g=c.createLinearGradient(0,0,640,h);g.addColorStop(0,'#02040c');g.addColorStop(.5,'#07142e');g.addColorStop(1,'#02040c');c.fillStyle=g;c.fillRect(0,0,640,h);bolts(c,col,h);
+c.textBaseline='middle';c.textAlign='center';
+if(p.s==='plan'){c.fillStyle='#fff';c.font='900 40px Inter,system-ui';c.fillText(p.t,320,120,580);const lines=p.d.split('\n').filter(Boolean),days=lines.filter(l=>l.includes('|')).slice(0,7);
+days.forEach((l,i)=>{const [d,t]=l.split('|'),y=180+i*82;c.save();glow(c,col,10);c.lineWidth=2;c.fillStyle='#0a1a3cdd';c.beginPath();c.roundRect(55,y,530,66,14);c.fill();c.stroke();c.restore();c.textAlign='left';c.font='800 30px Inter,system-ui';c.fillStyle='#fff';c.fillText(d,80,y+34,340);c.textAlign='right';c.fillStyle='#53fc18';c.fillText(t,560,y+34,140)});
+c.textAlign='center';lines.filter(l=>!l.includes('|')).slice(0,2).forEach((l,i)=>{c.font='900 38px Inter,system-ui';c.fillStyle=i?'#fff':'#53fc18';c.fillText(l,320,800+i*70,580)});return}
+c.save();glow(c,col,16);c.lineWidth=3;c.strokeRect(12,12,616,176);c.restore();c.strokeStyle=col;icon(c,p.i);
+c.save();c.translate(400,118);c.transform(1,0,-.15,1,0,0);c.font='900 66px "Russo One",Impact,sans-serif';c.shadowColor=col;c.shadowBlur=20;c.lineWidth=9;c.strokeStyle=col;c.strokeText(p.t,0,0,390);c.fillStyle='#fff';c.fillText(p.t,0,0,390);
+glow(c,col,12);c.lineWidth=4;c.beginPath();c.moveTo(-35,-42);c.lineTo(-42,-78);c.lineTo(-18,-60);c.lineTo(0,-86);c.lineTo(18,-60);c.lineTo(42,-78);c.lineTo(35,-42);c.closePath();c.stroke();c.restore()}
+const kickPanels=()=>[...[['INSTAGRAM','ig'],['TIKTOK','tt'],['DONATE','money'],['DISCORD','dc'],['TIP','tip'],['SOCIAL MEDIA','share']].map(([t,i])=>({t,i,s:'neon',k:['#0a6cff','#ffffff','#ffffff'],d:''})),
+{t:'ГРАФИК НА СТРИЙМОВЕТЕ',s:'plan',k:['#2f7bff','#ffffff','#ffffff'],d:['Понеделник','Вторник','Сряда','Четвъртък','Петък','Събота','Неделя'].map(d=>d.toUpperCase()+'|15:30').join('\n')+'\nkick.com/вашият-канал\nСЛЕДВАЙ МЕ!'}];
+if(!panels.some(p=>p.s))panels=[...kickPanels(),...panels];
+panels=panels.filter(p=>p.s!=='plan');
+function panel(c,p){if(p.s&&!p.img)return neon(c,p);c.fillStyle='#000';c.fillRect(0,0,640,ph(p));
+if(p.img){let i=imgs.get(p.img);if(!i){i=new Image();i.onload=gallery;i.src=p.img;imgs.set(p.img,i)}if(i.width){const k=Math.min(640/i.width,200/i.height);c.drawImage(i,320-i.width*k/2,100-i.height*k/2,i.width*k,i.height*k)}return}
+c.save();c.translate(320,105);c.transform(1,0,-.2,1,0,0);c.textAlign='left';c.textBaseline='middle';
+let size=120;do{c.font=`${size}px "Rubik Wet Paint",Impact,sans-serif`;size-=4}while(c.measureText(p.t).width>570&&size>20);
+const words=p.t.split(' '),L=p.t.length;let x=-c.measureText(p.t).width/2;
+[...p.t].forEach((ch,i)=>{const n=words.length>1?Math.min(2,p.t.slice(0,i).split(' ').length-1):Math.floor(i*3/L);c.fillStyle=p.k[n];c.fillText(ch,x,0);x+=c.measureText(ch).width});c.restore()}
+const shot=p=>{const c=document.createElement('canvas');c.width=640;c.height=ph(p);panel(c.getContext('2d'),p);return c.toDataURL()};
+function gallery(){$('gallery').replaceChildren(...panels.map((p,i)=>{const fig=document.createElement('figure'),im=new Image(),cap=document.createElement('figcaption');im.src=shot(p);im.alt=p.t;cap.textContent=p.d;fig.className=i===sel?'sel':'';fig.append(im,cap);fig.onclick=()=>pick(i);return fig}))}
+function pick(i){sel=i;const p=panels[i];$('title').value=p.t;$('desc').value=p.d;p.k.forEach((v,j)=>$('k'+j).value=v);gallery()}
+function edit(){if($('kind1').value==='Лого')return;const p=panels[sel];p.t=$('title').value;p.d=$('desc').value;p.k=[0,1,2].map(j=>$('k'+j).value);keep();gallery()}
+['title','desc','k0','k1','k2'].forEach(id=>$(id).oninput=edit);
+$('kind1').onchange=()=>{const logo=$('kind1').value==='Лого';$('pe').hidden=$('gallery').hidden=logo;if(logo)$('title').value='YZ';else pick(sel)};
+$('new').onclick=()=>{panels.push(mk('НОВ ПАНЕЛ',W,'#dc2626'));pick(panels.length-1);keep()};
+$('del').onclick=()=>{if(panels.length>1){panels.splice(sel,1);pick(0);keep()}};
+$('cpy').onclick=async()=>{try{await navigator.clipboard.writeText($('desc').value);say('Текстът е копиран.')}catch(e){say('Маркирайте и копирайте текста ръчно.')}};
+$('pimg').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{panels[sel].img=r.result;keep();gallery()};r.readAsDataURL(f);e.target.value=''};
+$('noimg').onclick=()=>{delete panels[sel].img;keep();gallery()};
+$('all').onclick=()=>panels.forEach((p,i)=>setTimeout(()=>dl(`panel-${i+1}.png`,shot(p)),i*400));
+document.fonts.load('100px "Rubik Wet Paint"','AЯ').then(gallery,gallery);pick(0);
+function size(w,h){const k=ctx.canvas;if(k.width!==w||k.height!==h){k.width=w;k.height=h}ctx.clearRect(0,0,w,h)}
+function fire(key,name,x){const t=$(key).value.replace('{name}',()=>name).replace('{x}',()=>x);queue.push({t,key,name});log(t)}
+function goalAdd(word,v){$('gl').value=$('gl').value.split('\n').map(l=>{const p=l.split('|');if(p[0].toLowerCase().includes(word))p[1]=(+p[1]||0)+v;return p.join('|')}).join('\n');saveGoals()}
+const saveGoals=()=>{try{localStorage.setItem(PRESET?'ycg-obs'+PRESET.v[14]:'ycg',$('gl').value)}catch(e){}};
+const font=()=>`"${$('fo').value}",system-ui,sans-serif`;
+function log(t){const l=$('log');if(l.textContent==='Няма събития.')l.textContent='';const d=document.createElement('div');d.textContent=new Date().toLocaleTimeString('bg')+' '+t;l.prepend(d);while(l.children.length>30)l.lastChild.remove()}
+function card2(x,y,w,h,a,b){const st=$('st').value;
+if(st==='Неон панел'){ctx.save();const g=ctx.createLinearGradient(x,y,x+w,y+h);g.addColorStop(0,'#02040c');g.addColorStop(.5,'#07142e');g.addColorStop(1,'#02040c');ctx.fillStyle=g;ctx.fillRect(x,y,w,h);ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();glow(ctx,a,14);let r=7;const R=()=>(r=r*16807%2147483647)/2147483647;
+for(let i=0;i<20;i++){let px=x+R()*w,py=i%2?y+R()*h*.18:y+h-R()*h*.18;ctx.lineWidth=1+R()*2;ctx.beginPath();ctx.moveTo(px,py);for(let j=0;j<5;j++){px+=R()*46-10;py+=R()*20-10;ctx.lineTo(px,py)}ctx.stroke()}
+ctx.lineWidth=3;ctx.strokeRect(x+6,y+6,w-12,h-12);ctx.restore();return}ctx.save();ctx.beginPath();ctx.roundRect(x,y,w,h,st==='Плътен'?4:22);
+if(st==='Градиент'){const g=ctx.createLinearGradient(x,y,x+w,y+h);g.addColorStop(0,a);g.addColorStop(.75,'#111018');ctx.fillStyle=g}else ctx.fillStyle=st==='Стъкло'?'#ffffff22':'#0b0b10ee';
+ctx.fill();if(st==='Неон'){ctx.shadowColor=a;ctx.shadowBlur=22}ctx.strokeStyle=st==='Стъкло'?'#ffffff77':a;ctx.lineWidth=3;ctx.stroke();ctx.restore();if(st==='Плътен'){ctx.fillStyle=a;ctx.fillRect(x,y,10,h)}}
+function beep(){if($('snd').value!=='Със звук')return;try{const c=beep.c||(beep.c=new AudioContext());[660,880,1320].forEach((fq,i)=>{const o=c.createOscillator(),g=c.createGain(),t=c.currentTime+i*.12;o.frequency.value=fq;g.gain.setValueAtTime(.15,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.connect(g).connect(c.destination);o.start(t);o.stop(t+.3)})}catch(e){}}
+function extra(a,b){const k=$('kind4').value,T=Date.now();
+if($('st').value==='Неон панел'&&S.theme!=2){a='#0a6cff';b='#ffffff'}
+if(k==='Алерти'){size(800,300);if(!cur&&queue.length){cur={...queue.shift(),at:T};beep()}
+if(!cur){if(!PRESET)text('Натиснете тестов бутон',400,150,32,'#6b7280');return}
+const age=(T-cur.at)/1000,len=Math.max(2,+$('sec').value||5);if(age>len){cur=null;return}
+const p=Math.min(1,age*2.5),an=$('anim2').value;ctx.save();ctx.globalAlpha=Math.max(0,Math.min(1,(len-age)*2));
+if(an==='Zoom'){ctx.translate(400,150);ctx.scale(.3+.7*p,.3+.7*p);ctx.translate(-400,-150)}else if(an==='Плъзгане')ctx.translate(-800*(1-p)**3,0);else ctx.translate(0,-Math.abs(Math.cos(age*9))*120*Math.max(0,1-age));
+card2(40,70,720,160,a,b);ctx.fillStyle=a;ctx.beginPath();ctx.arc(130,150,58+Math.sin(T/150)*4,0,7);ctx.fill();
+text({af:'♥',as:'★',ad:'€',ar:'⚑'}[cur.key],130,153,64,'#fff');if($('st').value==='Неон панел'){ctx.save();glow(ctx,a,16);ctx.lineWidth=5;path(ctx,[[445,66],[437,26],[463,46],[480,14],[497,46],[523,26],[515,66]]);ctx.stroke();ctx.restore()}
+text(cur.name,480,122,54,b,520);text(cur.t,480,185,30,'#e5e7eb',530);
+for(let i=0;i<28&&age<1.6;i++){const d=age*(180+i%5*50),g=i*2.4;ctx.fillStyle=i%2?a:b;ctx.fillRect(400+Math.cos(g)*d*1.8,150+Math.sin(g)*d*.7,8,8)}ctx.restore()}
+else if(k==='Голове'){const rows=$('gl').value.split('\n').filter(l=>l.trim()).slice(0,8);size(800,Math.max(1,rows.length)*110);
+rows.forEach((l,i)=>{const [n='',v=0,g=1]=l.split('|'),y=i*110+8,q=Math.max(0,Math.min(1,v/g||0));card2(8,y,784,94,a,b);
+text(n,200,y+30,30,'#fff',340);text(`${v} / ${g}`,620,y+30,28,'#fff',300);
+ctx.fillStyle='#ffffff22';ctx.beginPath();ctx.roundRect(30,y+56,740,22,11);ctx.fill();ctx.save();ctx.clip();
+const gr=ctx.createLinearGradient(30,0,770,0);gr.addColorStop(0,a);gr.addColorStop(1,b);ctx.fillStyle=gr;ctx.fillRect(30,y+56,740*q,22);
+ctx.fillStyle='#ffffff66';ctx.fillRect(30+(T/4)%(740*q+80)-80,y+56,q?40:0,22);ctx.restore();text(q>=1?'ГОТОВО!':Math.floor(q*100)+'%',410,y+30,26,a)})}
+else{size(500,700);const list=chat.length||PRESET?chat:[['Зрител','Здравей!'],['Модератор','Добре дошли в стрийма','#22c55e']],fs=Math.min(34,Math.max(14,+$('fs').value||20));
+let y=690;for(let i=list.length-1;i>=0;i--){const [n,m,col]=list[i];ctx.font=`600 ${fs}px ${font()}`;const lines=[''];[...m].forEach(c=>{const j=lines.length-1;if(ctx.measureText(lines[j]+c).width>440)lines.push(c);else lines[j]+=c});
+const h=(lines.slice(0,4).length+1)*fs*1.35+18;y-=h;if(y<0)break;card2(10,y,480,h-8,a,b);ctx.textAlign='left';ctx.textBaseline='top';ctx.font=`900 ${fs}px ${font()}`;ctx.fillStyle=col||a;ctx.fillText(n,28,y+10,440);ctx.font=`600 ${fs}px ${font()}`;ctx.fillStyle='#fff';lines.slice(0,4).forEach((t,j)=>ctx.fillText(t,28,y+10+(j+1)*fs*1.35))}}}
+function card(a,b){const l=$('cl').value,side=l==='Ляво с аватар',x=side?790:600,W2=side?700:1050;
+if(l==='Неонова решетка'){ctx.save();ctx.strokeStyle=a;ctx.globalAlpha=.25;ctx.lineWidth=2;for(let i=0;i<=1200;i+=60){ctx.beginPath();ctx.moveTo(i,0);ctx.lineTo(i,675);ctx.moveTo(0,i);ctx.lineTo(1200,i);ctx.stroke()}ctx.restore()}
+if(av&&av.width){const cx=side?220:600,cy=side?337:125,r=side?160:80,k=2*r/Math.min(av.width,av.height);ctx.save();ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.clip();ctx.drawImage(av,cx-av.width*k/2,cy-av.height*k/2,av.width*k,av.height*k);ctx.restore();ctx.lineWidth=8;ctx.strokeStyle=a;ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.stroke()}
+text($('nm').value,x,265,100,b,W2);text($('tag').value,x,345,34,a,W2);
+const list=[['Kick','h1'],['Web','h2'],['Discord','dc'],['Instagram','ig'],['YouTube','yt'],['TikTok','tt']].filter(([,i])=>$(i).value);
+list.forEach(([n,i],j)=>text(`${n}: ${$(i).value}`,x,415+j*40,30,j%2?a:b,W2))}
+let eimg=null,t0=0,acc=0,on=false;
+const run=v=>{if(v&&!on){t0=Date.now();on=true}else if(!v&&on){acc+=Date.now()-t0;on=false}};
+function emote(c){const [a,b]=cols(),bk=$('eb').value;c.clearRect(0,0,500,500);c.save();
+if(bk!=='Без фон'){if(bk==='Кръг'){c.beginPath();c.arc(250,250,235,0,7)}else path(c,P(poly[bk==='Щит'?'shield':'star']).map(([x,y])=>[250+x*240,250+y*240]));c.fillStyle=a;c.fill();c.lineWidth=14;c.strokeStyle=b;c.stroke()}
+const z=$('ez').value/100*(bk==='Без фон'?1:bk==='Звезда'?.5:.7);
+if(eimg&&eimg.width){const k=500*z/Math.max(eimg.width,eimg.height);c.drawImage(eimg,250-eimg.width*k/2,250-eimg.height*k/2,eimg.width*k,eimg.height*k)}
+else{c.font=`900 ${330*z}px ${font()}`;c.textAlign='center';c.textBaseline='middle';c.fillStyle='#fff';c.fillText($('et').value,250,265,460*z)}
+const m=$('em').value;if($('ek').value==='Sub значка'&&m){c.fillStyle='#000d';c.beginPath();c.roundRect(150,350,200,130,30);c.fill();c.fillStyle='#fff';c.font=`900 110px ${font()}`;c.textAlign='center';c.textBaseline='middle';c.fillText(m,250,420,180)}c.restore()}
+function timer(){size(600,220);const [a,b]=cols(),m=$('tm').value,ms=acc+(on?Date.now()-t0:0);let t;
+if(m==='Часовник')t=new Date().toLocaleTimeString('bg-BG',{hour:'2-digit',minute:'2-digit'});else{const sec=m==='Хронометър'?Math.floor(ms/1000):Math.max(0,Math.ceil($('tmin').value*60-ms/1000)),h=Math.floor(sec/3600),p=v=>String(v).padStart(2,'0');t=(h?h+':':'')+p(Math.floor(sec/60)%60)+':'+p(sec%60)}
+card2(10,10,580,200,a,b);text($('tlab').value,300,55,34,a,540);text(t,300,140,100,b,540)}
+const X={'Офлайн картинка':[1920,1080],'YouTube миниатюра':[1280,720],'TikTok / Reels корица':[1080,1920],'Аватар с рамка':[800,800],'Воден знак':[600,200],'Долна лента':[1200,200],'Въртящи се мрежи':[800,150],'Бягащ текст':[1920,90],'Преход между сцени':[1920,1080],'Игрален overlay':[1920,1080],'Just Chatting overlay':[1920,1080],'Рамка за чат':[500,800],'Колело на късмета':[800,800],'Томбола':[1000,600],'Bingo':[900,1000],'Subathon таймер':[700,250],'График за мрежите':[1080,1080],'Описание и правила':[1000,800]};
+let ximg=null,spin=null,win='',marks=new Set(),subEnd=0;const born=Date.now();
+const items=()=>$('xl').value.split('\n').map(v=>v.trim()).filter(Boolean);
+const about=()=>`${$('xt').value}\n${$('xs').value}\n\nПравила:\n1. Уважавайте се.\n2. Без спам и обиди.\n3. Без реклами без разрешение.\n\nНамерете ме:\n${items().join('\n')}`;
+function fit(img,x,y,w,h){const k=Math.max(w/img.width,h/img.height);ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();ctx.drawImage(img,x+(w-img.width*k)/2,y+(h-img.height*k)/2,img.width*k,img.height*k);ctx.restore()}
+function outline(x,y,w,h,col){ctx.save();glow(ctx,col,20);ctx.lineWidth=6;ctx.strokeRect(x,y,w,h);ctx.restore()}
+function more(){const k=$('xk').value||'Офлайн картинка',[w,h]=X[k],[a,b]=cols(),T=Date.now(),t=$('xt').value,st=$('xs').value,l=items();size(w,h);
+const rnd=i=>(Math.sin(i*99.7)*43758.5%1+1)%1,clock=ms=>new Date(ms).toISOString().slice(11,19);
+if(k==='Анимиран фон'){ctx.fillStyle='#05060c';ctx.fillRect(0,0,w,h);for(let i=0;i<24;i++){const x=rnd(i)*w+Math.sin(T/3000+i)*150,y=rnd(i+50)*h+Math.cos(T/3500+i)*120,r=80+rnd(i+9)*220,g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,a+'66');g.addColorStop(1,a+'00');ctx.fillStyle=g;ctx.fillRect(x-r,y-r,2*r,2*r)}return}
+if(k==='Сняг'||k==='Дъжд'){const snow=k==='Сняг';ctx.fillStyle=ctx.strokeStyle=snow?'#fff':'#93c5fdcc';ctx.lineWidth=3;for(let i=0;i<250;i++){const y=(rnd(i+7)*h+T*(snow?.08:.9)*(.6+rnd(i)))%h,x=rnd(i)*w+(snow?Math.sin(T/900+i)*30:0);ctx.beginPath();if(snow){ctx.arc(x,y,2+rnd(i+3)*5,0,7);ctx.fill()}else{ctx.moveTo(x,y);ctx.lineTo(x-6,y+34);ctx.stroke()}}return}
+if(k==='Конфети'){const q=(T-boom)/1000;if(q<5)for(let i=0;i<250;i++){ctx.fillStyle=`hsl(${i*47%360} 90% 60%)`;const vx=(rnd(i)-.5)*900,vy=-500-rnd(i+4)*700;ctx.fillRect(960+vx*q,900+vy*q+260*q*q,14,14)}else if(!PRESET)text('Натиснете „Пусни конфети“',960,540,60,'#6b7280');return}
+if(k==='Аудио визуализатор'){const d=new Uint8Array(64);if(an)an.getByteFrequencyData(d);for(let i=0;i<48;i++){const v=an?d[i]/255:PRESET?0:.15+.1*Math.sin(T/300+i);ctx.fillStyle=i%2?a:b;ctx.fillRect(i*25+4,300-v*290,18,v*290+6)}return}
+if(k==='Прогрес лента'){const q=Math.min(1,(T-born)/(Math.max(1,+$('xm').value)*60000));card2(10,10,1180,100,a,b);ctx.fillStyle=a;ctx.fillRect(30,70,1140*q,20);text(`${t}  ${Math.floor(q*100)}%`,600,42,36,b,1100);return}
+if(k==='Време на живо'){card2(10,10,480,130,a,b);ctx.fillStyle='#ef4444';ctx.beginPath();ctx.arc(70,75,18+Math.sin(T/300)*3,0,7);ctx.fill();text(clock(T-born),290,77,72,b,360);return}
+if(k==='Слот машина'){card2(10,10,880,380,a,b);const sym=l.length?l:['7','★','♥'],q=spin?T-spin.at:9999;for(let i=0;i<3;i++){const rolling=q<1200+i*600;ctx.fillStyle='#000a';ctx.fillRect(50+i*275,60,250,220);text(sym[rolling?Math.floor(T/70+i)%sym.length:(reel[i]%sym.length)],175+i*275,170,90,'#fff',230)}text(q>2400&&spin?(new Set(reel.map(v=>v%sym.length)).size===1?'ДЖАКПОТ!':'Опитайте пак'):t,450,335,44,b,840);return}
+if(k==='Анкета'){const n=Math.min(8,l.length),sum=votes.reduce((x,y)=>x+(y||0),0);card2(10,10,880,680,a,b);text(t,450,70,48,b,840);for(let i=0;i<n;i++){const y=130+i*68,v=votes[i]||0,q=sum?v/sum:0;ctx.fillStyle='#ffffff18';ctx.fillRect(40,y,820,56);ctx.fillStyle=a;ctx.fillRect(40,y,820*q,56);text(`${i+1}. ${l[i]}  —  ${v}`,450,y+29,30,'#fff',780)}return}
+const back=()=>{const g=ctx.createLinearGradient(0,0,w,h);g.addColorStop(0,'#05060c');g.addColorStop(.5,'#111a30');g.addColorStop(1,'#05060c');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);if(ximg&&ximg.width){fit(ximg,0,0,w,h);ctx.fillStyle='#0008';ctx.fillRect(0,0,w,h)}outline(20,20,w-40,h-40,a)};
+const G={'CS2 overlay':[20,330,420,240],'Valorant overlay':[20,420,400,230],'GTA RP overlay':[1480,330,420,240],'Minecraft overlay':[1480,20,420,240],'Fortnite overlay':[20,300,380,220],'League overlay':[20,620,380,220]};
+if(G[k]){const [x,y,bw,bh]=G[k];outline(x,y,bw,bh,a);card2(x,y+bh+12,bw,64,a,b);text(t,x+bw/2,y+bh+46,30,b,bw-24);card2(660,8,600,54,a,b);text(k==='GTA RP overlay'?st:l[0]||st,960,36,26,b,570);return}
+if(k==='Коледен overlay'||k==='Хелоуин overlay'){const xm=k==='Коледен overlay',ic=xm?['❄','🎄','🎁']:['🎃','🦇','👻'];outline(16,16,1888,1048,xm?'#dc2626':'#f97316');for(let i=0;i<30;i++)text(ic[i%3],rnd(i)*w,(rnd(i+5)*h+T*.08*(.5+rnd(i+2)))%h,30+rnd(i+1)*30,'#fff');card2(660,30,600,90,xm?'#16a34a':'#f97316',b);text(t,960,76,46,'#fff',560);return}
+if(k==='Ранг брояч'){card2(10,10,580,70+l.length*70,a,b);text(t,300,48,34,a,540);l.slice(0,5).forEach((v,i)=>{const [n,z=0]=v.split('|');text(`${n}: ${+z+(count[i]||0)}`,300,110+i*70,40,b,540)});return}
+if(k==='Мисии'){card2(10,10,680,80+l.length*60,a,b);text(t,350,50,36,a,640);l.slice(0,10).forEach((v,i)=>text(`${marks.has(i)?'✔':'☐'} ${v}`,350,120+i*60,32,marks.has(i)?'#22c55e':b,640));return}
+if(k==='Speedrun таймер'){const ms=run0?T-run0:held;card2(10,10,580,120+splits.length*50,a,b);text(new Date(ms).toISOString().slice(11,22),300,70,70,b,540);splits.forEach((v,i)=>text(`${i+1}.  ${new Date(v).toISOString().slice(11,22)}`,300,145+i*50,30,a,540));return}
+if(k==='Мийм'){ctx.fillStyle='#111';ctx.fillRect(0,0,w,h);if(ximg&&ximg.width)fit(ximg,0,0,w,h);ctx.save();ctx.shadowColor='#000';ctx.shadowBlur=12;text(t,540,90,90,'#fff',1020);text(st,540,990,90,'#fff',1020);ctx.restore();return}
+if(k==='Фон за телефон'){back();text(t,540,1100,110,b,960);text(st,540,1250,48,a,940);return}
+if(k==='Субтитри карта'){card2(100,30,1720,140,a,b);text(st,960,104,60,b,1660);return}
+if(k==='Обявяване на стрийм'){back();ctx.fillStyle='#ef4444';ctx.fillRect(340,150,400,110);text('● НА ЖИВО',540,208,56,'#fff',370);text(t,540,500,100,b,960);text(st,540,660,46,a,940);text(l[0]||'',540,900,40,b,940);return}
+if(k==='Напомняне за вода'){const every=Math.max(1,+$('xm').value)*60000;if(!PRESET||(T-born)%every>every-8000){card2(10,10,580,160,'#38bdf8',b);text('💧 Пийте вода!',300,92,52,'#fff',540)}return}
+if(k==='Pomodoro'){const e=pom?(T-pom)%1800000:0,work=e<1500000,left=work?1500000-e:1800000-e;card2(10,10,580,200,work?a:'#22c55e',b);text(work?'РАБОТА':'ПОЧИВКА',300,55,36,b,540);text(new Date(left+999).toISOString().slice(14,19),300,140,100,b,540);return}
+if(k==='Цели за месеца'){back();text(t,450,80,56,b,820);l.slice(0,8).forEach((v,i)=>{const [n,z=0,m=100]=v.split('|'),y=160+i*100,q=Math.min(1,z/m||0);ctx.fillStyle='#ffffff20';ctx.fillRect(60,y,780,70);ctx.fillStyle=a;ctx.fillRect(60,y,780*q,70);text(`${n}: ${z}/${m}`,450,y+37,32,'#fff',750)});return}
+if(k==='Модератори'){back();text(t,450,90,60,b,820);l.slice(0,10).forEach((v,i)=>text('🛡 '+v,450,200+i*75,42,i%2?a:b,800));return}
+if(k==='OBS помощник'){back();const up=parseFloat(st)||0,br=Math.min(8000,Math.round(up*700));text('OBS настройки',450,80,56,b,820);(up?[`Upload: ${up} Mbps`,`Video bitrate: ${br} kbps`,br>=6000?'1920×1080, 60 FPS':br>=3500?'1280×720, 60 FPS':'1280×720, 30 FPS','Rate control: CBR','Keyframe interval: 2 s','Audio: 160 kbps']:['Напишете upload скоростта в Mbps','в полето „Подзаглавие“']).forEach((v,i)=>text(v,450,190+i*75,38,i?b:a,820));return}
+if(k==='Офлайн картинка'||k==='YouTube миниатюра'||k==='TikTok / Reels корица'){back();text(t,w/2,h*.45,w*(h>w?.11:.085),b,w*.88);text(st,w/2,h*.62,w*.04,a,w*.85)}
+else if(k==='Аватар с рамка'){ctx.save();ctx.beginPath();ctx.arc(400,400,350,0,7);ctx.clip();ctx.fillStyle='#111a30';ctx.fillRect(0,0,800,800);if(ximg&&ximg.width)fit(ximg,50,50,700,700);else text(t.slice(0,2),400,400,300,b);ctx.restore();ctx.save();glow(ctx,a,35);ctx.lineWidth=22;ctx.beginPath();ctx.arc(400,400,362,0,7);ctx.stroke();ctx.restore()}
+else if(k==='Воден знак'){ctx.globalAlpha=.6;if(ximg&&ximg.width)ctx.drawImage(ximg,10,30,140,140*ximg.height/ximg.width);text(t,370,100,70,b,420);ctx.globalAlpha=1}
+else if(k==='Долна лента'){const p=PRESET?Math.min(1,(T-born)/700):1;ctx.translate(-w*(1-p)**3,0);card2(10,20,1100,160,a,b);text(t,560,75,64,b,1040);text(st,560,140,34,a,1040);ctx.resetTransform()}
+else if(k==='Въртящи се мрежи'){const q=(T%4000)/4000;ctx.globalAlpha=Math.min(1,q*6,(1-q)*6);card2(10,10,780,130,a,b);text(l[Math.floor(T/4000)%(l.length||1)]||'',400,77,48,b,720);ctx.globalAlpha=1}
+else if(k==='Бягащ текст'){ctx.fillStyle='#05060cee';ctx.fillRect(0,0,w,h);ctx.fillStyle=a;ctx.fillRect(0,0,w,5);const line=[t,st,...l].join('   ★   ');ctx.font=`700 42px ${font()}`;ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillStyle=b;const len=ctx.measureText(line).width+200;for(let x=-(T/8%len);x<w;x+=len)ctx.fillText(line,x,48)}
+else if(k==='Преход между сцени'){const q=PRESET?Math.min(1,(T-born)/1600):(T%2400)/1600;if(q<1){const x=-2500+q*4900;ctx.fillStyle=a;path(ctx,[[x,0],[x+2400,0],[x+2100,h],[x-300,h]]);ctx.fill();text(t,x+1050,540,130,b,1500)}}
+else if(k==='Игрален overlay'){outline(30,740,480,300,a);card2(560,970,800,80,a,b);text(t,960,1012,40,b,760);card2(1500,30,390,80,a,b);text(st,1695,72,30,b,350)}
+else if(k==='Just Chatting overlay'){outline(40,140,1300,840,a);outline(1390,140,490,840,a);text(t,960,72,70,b,1700);text(st,960,1030,36,a,1700)}
+else if(k==='Рамка за чат'){outline(20,90,460,690,a);card2(20,15,460,66,a,b);text(t,250,50,32,b,430)}
+else if(k==='Колело на късмета'){const n=l.length||1,q=spin?Math.min(1,(T-spin.at)/4000):0,rot=spin?spin.from+(spin.to-spin.from)*(1-(1-q)**3):0;for(let i=0;i<n;i++){const s0=rot+i*2*Math.PI/n;ctx.beginPath();ctx.moveTo(400,400);ctx.arc(400,400,360,s0,s0+2*Math.PI/n);ctx.fillStyle=`hsl(${i*360/n} 70% 40%)`;ctx.fill();ctx.save();ctx.translate(400,400);ctx.rotate(s0+Math.PI/n);text(l[i]||'',220,0,30,'#fff',240);ctx.restore()}ctx.fillStyle='#fff';path(ctx,[[400,75],[375,15],[425,15]]);ctx.fill();if(q===1){card2(100,350,600,100,a,b);text(l[Math.floor((((1.5*Math.PI-rot)%(2*Math.PI))+2*Math.PI)%(2*Math.PI)/(2*Math.PI/n))]||'',400,402,46,b,560)}}
+else if(k==='Томбола'){back();text(t,500,120,60,a,900);const rolling=spin&&T-spin.at<3000;text(rolling?l[Math.floor(T/80)%l.length]||'':win||'Натиснете за теглене',500,330,80,b,900);text(`Участници: ${l.length}`,500,500,34,a)}
+else if(k==='Bingo'){back();text(t,450,75,60,b,820);for(let i=0;i<25;i++){const x=40+i%5*164,y=150+Math.floor(i/5)*164;ctx.fillStyle=marks.has(i)?a:'#0009';ctx.fillRect(x,y,156,156);text(l[i%(l.length||1)]||'',x+78,y+78,28,'#fff',144)}}
+else if(k==='Subathon таймер'){const sec=Math.max(0,Math.ceil((subEnd-T)/1000)),p=v=>String(v).padStart(2,'0');card2(10,10,680,230,a,b);text(t,350,60,40,a,640);text(`${p(Math.floor(sec/3600))}:${p(Math.floor(sec/60)%60)}:${p(sec%60)}`,350,160,110,b,640)}
+else if(k==='График за мрежите'){back();text(t,540,110,70,b,980);l.slice(0,9).forEach((v,i)=>{card2(100,200+i*90,880,74,a,b);text(v,540,238+i*90,36,'#fff',840)});text(st,540,1020,34,a,980)}
+else{back();about().split('\n').slice(0,22).forEach((v,i)=>text(v,500,60+i*32,26,i?'#e5e7eb':a,900))}}
+function act(e){const k=$('xk').value,l=items(),T=Date.now();
+if(k==='Конфети'){boom=T;return}
+if(k==='Pomodoro'){pom=pom?0:T;return}
+if(k==='Speedrun таймер'){const onC=e&&e.currentTarget===cv;if(onC){if(run0&&splits.length<8)splits.push(T-run0)}else if(run0){held=T-run0;run0=0}else{run0=T;splits=[];held=0}return}
+if(k==='Ранг брояч'||k==='Мисии'){if(e&&e.currentTarget===cv){const [W,H]=[cv.width,cv.height],r=cv.getBoundingClientRect(),z=Math.min(r.width/W,r.height/H),y=(e.clientY-r.top-(r.height-H*z)/2)/z,i=k==='Мисии'?Math.floor((y-90)/60):Math.floor((y-75)/70);if(i>=0&&i<l.length){if(k==='Мисии')marks.has(i)?marks.delete(i):marks.add(i);else count[i]=(count[i]||0)+1}}else{marks.clear();count=[]}return}
+if(k==='Аудио визуализатор'){if(!an)navigator.mediaDevices.getUserMedia({audio:true}).then(m=>{const c=new AudioContext();an=c.createAnalyser();an.fftSize=128;c.createMediaStreamSource(m).connect(an)}).catch(()=>say('Микрофонът не е достъпен.'));return}
+if(k==='Слот машина'){if(spin&&T-spin.at<2400)return;spin={at:T};reel=[0,1,2].map(()=>Math.random()*1000|0);return}
+if(k==='Анкета'){if(e&&e.currentTarget===cv){const r=cv.getBoundingClientRect(),z=Math.min(r.width/900,r.height/700),y=(e.clientY-r.top-(r.height-700*z)/2)/z,i=Math.floor((y-130)/68);if(i>=0&&i<Math.min(8,l.length))votes[i]=(votes[i]||0)+1}else votes=[];return}
+if(k==='Колело на късмета'){if(spin&&T-spin.at<4000)return;const from=spin?spin.to%(2*Math.PI):0;spin={at:T,from,to:from+10*Math.PI+Math.random()*2*Math.PI}}
+else if(k==='Томбола'&&l.length){if(spin&&T-spin.at<3000)return;spin={at:T};const w=l[Math.random()*l.length|0];win='';setTimeout(()=>win='🏆 '+w,3000)}
+else if(k==='Subathon таймер')subEnd=Math.max(subEnd,T)+5*60000;
+else if(k==='Bingo'&&e&&e.currentTarget===cv){const r=cv.getBoundingClientRect(),z=Math.min(r.width/900,r.height/1000),x=(e.clientX-r.left-(r.width-900*z)/2)/z-40,y=(e.clientY-r.top-(r.height-1000*z)/2)/z-150;if(x>=0&&x<820&&y>=0&&y<820){const i=Math.floor(y/164)*5+Math.floor(x/164);marks.has(i)?marks.delete(i):marks.add(i)}}
+else if(k==='Bingo')marks.clear()}
+const home=()=>[[40,520,540,540],[1440,200,450,630],[560,40,800,300],[640,880,1200*.7,200*.7]];
+let pos=home(),drag=null;try{const p=JSON.parse(localStorage.getItem('ycsc'));if(p&&p.length===4)pos=p}catch(e){}
+const layers=[0,1,2,3].map(()=>document.createElement('canvas'));
+function into(i,fn){const main=ctx;ctx=layers[i].getContext('2d');try{fn()}finally{ctx=main}return layers[i]}
+function scene(){size(1920,1080);const g=ctx.createLinearGradient(0,0,1920,1080);g.addColorStop(0,'#1f2937');g.addColorStop(1,'#0f172a');ctx.fillStyle=g;ctx.fillRect(0,0,1920,1080);text('ВАШАТА ИГРА',960,540,90,'#ffffff30');
+const [a,b]=cols(),k4=$('kind4').value;
+pos.forEach(([x,y,w,h],i)=>{if(!$('v'+i).checked)return;const c=into(i,()=>{if(i===0){size(1080,1080);draw(ctx,'over')}else if(i===3){size(1200,200);card2(10,20,1100,160,a,b);text($('xt').value,560,75,64,b,1040);text($('xs').value,560,140,34,a,1040)}else if(i===1){$('kind4').value='Чат';extra(a,b)}else{size(800,300);card2(40,70,720,160,a,b);text('Зрител',400,122,54,b,600);text($('af').value.replace('{name}','Зрител'),400,185,30,'#e5e7eb',600)}});ctx.drawImage(c,x,y,w,h)});$('kind4').value=k4}
+const pt=e=>{const r=cv.getBoundingClientRect(),z=Math.min(r.width/1920,r.height/1080);return[(e.clientX-r.left-(r.width-1920*z)/2)/z,(e.clientY-r.top-(r.height-1080*z)/2)/z]};
+cv.onpointerdown=e=>{if(tab!==8)return;const [x,y]=pt(e);for(let i=3;i>=0;i--){const [px,py,w,h]=pos[i];if($('v'+i).checked&&x>=px&&x<=px+w&&y>=py&&y<=py+h){drag={i,dx:x-px,dy:y-py};cv.setPointerCapture(e.pointerId);break}}};
+cv.onpointermove=e=>{if(!drag)return;const [x,y]=pt(e),p=pos[drag.i];p[0]=Math.round(Math.max(0,Math.min(1920-p[2],x-drag.dx)));p[1]=Math.round(Math.max(0,Math.min(1080-p[3],y-drag.dy)))};
+cv.onpointerup=cv.onpointercancel=()=>{if(drag){drag=null;try{localStorage.setItem('ycsc',JSON.stringify(pos))}catch(e){}}};
+$('sr').onclick=()=>{pos=home();try{localStorage.removeItem('ycsc')}catch(e){}};
+const crcT=[...Array(256)].map((_,n)=>{for(let k=0;k<8;k++)n=n&1?0xedb88320^(n>>>1):n>>>1;return n>>>0});
+function zipFiles(files){const parts=[],dir=[];let off=0;const head=(len,fill)=>{const u=new Uint8Array(len),v=new DataView(u.buffer);fill(v);return u};
+files.forEach(([name,data])=>{const nm=new TextEncoder().encode(name);let c=~0;for(const x of data)c=crcT[(c^x)&255]^(c>>>8);c=~c>>>0;
+const meta=(v,o)=>{v.setUint32(o,c,true);v.setUint32(o+4,data.length,true);v.setUint32(o+8,data.length,true);v.setUint16(o+12,nm.length,true)};
+parts.push(head(30,v=>{v.setUint32(0,0x04034b50,true);v.setUint16(4,20,true);v.setUint16(12,33,true);meta(v,14)}),nm,data);
+dir.push(head(46,v=>{v.setUint32(0,0x02014b50,true);v.setUint16(4,20,true);v.setUint16(6,20,true);v.setUint16(14,33,true);meta(v,16);v.setUint32(42,off,true)}),nm);off+=30+nm.length+data.length});
+const size=dir.reduce((n,p)=>n+p.length,0),end=head(22,v=>{v.setUint32(0,0x06054b50,true);v.setUint16(8,files.length,true);v.setUint16(10,files.length,true);v.setUint32(12,size,true);v.setUint32(16,off,true)});
+return new Blob([...parts,...dir,end],{type:'application/zip'})}
+const bytes=url=>Uint8Array.from(atob(url.split(',')[1]),c=>c.charCodeAt(0));
+function zipAll(){const files=panels.map((p,i)=>[`panels/panel-${i+1}.png`,bytes(shot(p))]);
+const keepK=$('xk').value;[['Офлайн картинка','offline.png'],['YouTube миниатюра','thumbnail.png'],['Аватар с рамка','avatar.png'],['Воден знак','watermark.png']].forEach(([k,n])=>{$('xk').value=k;files.push([n,bytes(into(0,more).toDataURL())])});
+files.push(['banner.png',bytes(into(0,()=>{size(1200,480);const [a,b]=cols();ctx.fillStyle='#05060c';ctx.fillRect(0,0,1200,480);outline(16,16,1168,448,a);text($('xt').value,600,200,100,b,1100);text($('xs').value,600,320,44,a,1100)}).toDataURL())]);$('xk').value=keepK;
+const u=URL.createObjectURL(zipFiles(files)),a=document.createElement('a');a.href=u;a.download='stream-pack.zip';document.body.append(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(u)},4000)}
+let count=[],run0=0,held=0,splits=[],pom=0,boom=0,an=null,reel=[0,1,2],votes=[];
+Object.assign(X,{'Анимиран фон':[1920,1080],'Сняг':[1920,1080],'Дъжд':[1920,1080],'Конфети':[1920,1080],'Аудио визуализатор':[1200,300],'Прогрес лента':[1200,120],'Време на живо':[500,150],'Слот машина':[900,400],'Анкета':[900,700]});
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.repeat||e.target.matches('input,textarea,select,button'))return;const al={1:'af',2:'as',3:'ad'}[e.key];if(al){$('kind4').value='Алерти';fire(al,'Тест',al==='ad'?'5€':1)}else if(e.code==='Space'&&tab===7){e.preventDefault();act()}});
+const T9={'CS2 overlay':[1920,1080],'Valorant overlay':[1920,1080],'GTA RP overlay':[1920,1080],'Minecraft overlay':[1920,1080],'Fortnite overlay':[1920,1080],'League overlay':[1920,1080],'Коледен overlay':[1920,1080],'Хелоуин overlay':[1920,1080],'Ранг брояч':[600,430],'Мисии':[700,700],'Speedrun таймер':[600,540],'Мийм':[1080,1080],'Фон за телефон':[1080,2340],'Субтитри карта':[1920,200],'Обявяване на стрийм':[1080,1080],'Напомняне за вода':[600,180],'Pomodoro':[600,220],'Цели за месеца':[900,1000],'Модератори':[900,1000],'OBS помощник':[900,700]};Object.assign(X,T9);
+function cutBg(src,tol){const k=Math.min(1,1400/Math.max(src.width,src.height)),c=document.createElement('canvas');c.width=Math.max(1,src.width*k|0);c.height=Math.max(1,src.height*k|0);const x=c.getContext('2d');x.drawImage(src,0,0,c.width,c.height);
+const im=x.getImageData(0,0,c.width,c.height),d=im.data,W=c.width,H=c.height,seen=new Uint8Array(W*H);
+const refs=[0,W-1,(H-1)*W,W*H-1].map(p=>[d[p*4],d[p*4+1],d[p*4+2]]);const stack=[];for(let i=0;i<W;i++)stack.push(i,(H-1)*W+i);for(let i=0;i<H;i++)stack.push(i*W,i*W+W-1);
+while(stack.length){const p=stack.pop();if(seen[p])continue;seen[p]=1;const o=p*4;if(d[o+3]&&!refs.some(([r,g,b])=>Math.hypot(d[o]-r,d[o+1]-g,d[o+2]-b)<tol*1.7))continue;d[o+3]=0;
+const px=p%W;if(px>0)stack.push(p-1);if(px<W-1)stack.push(p+1);if(p>=W)stack.push(p-W);if(p<W*(H-1))stack.push(p+W)}
+x.putImageData(im,0,0);return c}
+let doc=[],eds=-1,hist2=[],grab=null;const pics=new Map();
+try{const d=JSON.parse(localStorage.getItem('yced'));if(Array.isArray(d))doc=d}catch(e){}
+const edSave=()=>{try{localStorage.setItem('yced',JSON.stringify(doc))}catch(e){say('Платното е твърде голямо за автоматично запазване.')}};
+const edMark=()=>{hist2.push(JSON.stringify(doc));if(hist2.length>30)hist2.shift()};
+function edPic(src){let i=pics.get(src);if(!i){i=new Image();i.src=src;pics.set(src,i)}return i}
+const fxCache=new Map();function edFx(o){const i=edPic(o.src);if(!i.width)return null;const flt=(o.br??100)!==100||(o.co??100)!==100||o.tone||o.bl?`brightness(${(o.br??100)/100}) contrast(${(o.co??100)/100}) ${o.tone||''} blur(${o.bl||0}px)`:'none';const key=[flt,o.cl,o.cr,o.ct,o.cb,o.px,o.cir,o.noise,o.duo&&o.d1+o.d2,o.src].join('|');let c=fxCache.get(key);if(c)return c;
+const sx=i.width*(o.cl||0)/100,sy=i.height*(o.ct||0)/100,sw=i.width-sx-i.width*(o.cr||0)/100,sh=i.height-sy-i.height*(o.cb||0)/100;c=document.createElement('canvas');c.width=Math.max(1,sw|0);c.height=Math.max(1,sh|0);const x=c.getContext('2d');
+if(o.px){const q=document.createElement('canvas');q.width=Math.max(1,c.width/o.px|0);q.height=Math.max(1,c.height/o.px|0);q.getContext('2d').drawImage(i,sx,sy,sw,sh,0,0,q.width,q.height);x.imageSmoothingEnabled=false;x.drawImage(q,0,0,c.width,c.height)}else x.drawImage(i,sx,sy,sw,sh,0,0,c.width,c.height);
+if(o.duo||o.noise){const im=x.getImageData(0,0,c.width,c.height),d=im.data,h=v=>[1,3,5].map(n=>parseInt(v.slice(n,n+2),16)),lo=h(o.d1||'#000000'),hi=h(o.d2||'#ffffff');for(let p=0;p<d.length;p+=4){if(o.duo){const l=(d[p]*.3+d[p+1]*.59+d[p+2]*.11)/255;for(let j=0;j<3;j++)d[p+j]=lo[j]+(hi[j]-lo[j])*l}if(o.noise){const n=((p*16807)%97)-48;d[p]+=n;d[p+1]+=n;d[p+2]+=n}}x.putImageData(im,0,0)}
+if(o.cir){x.globalCompositeOperation='destination-in';x.beginPath();x.arc(c.width/2,c.height/2,Math.min(c.width,c.height)/2,0,7);x.fill()}
+if(flt!=='none'){const t=document.createElement('canvas');t.width=c.width;t.height=c.height;t.getContext('2d').drawImage(c,0,0);x.globalCompositeOperation='copy';x.filter=flt;x.drawImage(t,0,0);x.filter='none';x.globalCompositeOperation='source-over'}
+c.key=key;if(fxCache.size>12)fxCache.clear();fxCache.set(key,c);return c}
+function edBox(o){if(o.type==='line'||o.type==='arrow')return[400*o.s,70*o.s];if(o.type==='text'){ctx.font=`900 ${100*o.s}px "${o.font}",sans-serif`;return[Math.max(20,ctx.measureText(o.text).width),120*o.s]}
+if(o.type==='img'){const i=edFx(o)||{width:400,height:400},k=400/Math.max(i.width,i.height);return[i.width*k*o.s,i.height*k*o.s]}return[240*o.s,240*o.s]}
+const tints=new Map();function edTint(src,i,col){const k=col+src;let c=tints.get(k);if(!c){c=document.createElement('canvas');c.width=i.width;c.height=i.height;const x=c.getContext('2d');x.drawImage(i,0,0);x.globalCompositeOperation='source-in';x.fillStyle=col;x.fillRect(0,0,c.width,c.height);if(tints.size>20)tints.clear();tints.set(k,c)}return c}
+function edDraw(o){const [w,h]=edBox(o);ctx.save();ctx.translate(o.x,o.y);ctx.rotate(o.r*Math.PI/180);ctx.globalAlpha=o.op;ctx.fillStyle=o.col;if(o.mir)ctx.scale(-1,1);
+if(o.type!=='img'&&((o.br??100)!==100||(o.co??100)!==100||o.tone||o.bl))ctx.filter=`brightness(${(o.br??100)/100}) contrast(${(o.co??100)/100}) ${o.tone||''} blur(${o.bl||0}px)`;
+const out=(o.out||0)*o.s,shade=()=>{ctx.shadowColor='#000c';ctx.shadowBlur=o.sh||0;ctx.shadowOffsetX=ctx.shadowOffsetY=(o.sh||0)/3},flat=()=>{ctx.shadowColor='#0000';ctx.shadowBlur=ctx.shadowOffsetX=ctx.shadowOffsetY=0};
+if(o.type==='text'){ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round';ctx.strokeStyle=o.oc;ctx.lineWidth=out*2;shade();if(o.neon){ctx.shadowColor=o.col;ctx.shadowBlur=o.neon;ctx.shadowOffsetX=ctx.shadowOffsetY=0;ctx.fillText(o.text,0,0);ctx.fillText(o.text,0,0)}
+const put=(dx=0)=>{if(!o.curve){if(out){ctx.strokeText(o.text,dx,0);flat()}ctx.fillText(o.text,dx,0);return}const chars=[...o.text],total=ctx.measureText(o.text).width,ang=o.curve*Math.PI/180,rad=total/Math.abs(ang),dir=Math.sign(ang);let run=0;chars.forEach(ch=>{const cw=ctx.measureText(ch).width,t=((run+cw/2)/total-.5)*Math.abs(ang);run+=cw;ctx.save();ctx.translate(dx,dir*rad);ctx.rotate(dir*t);ctx.translate(0,-dir*rad);if(out)ctx.strokeText(ch,0,0);ctx.fillText(ch,0,0);ctx.restore()})};
+if(o.gl){const f=ctx.fillStyle;flat();ctx.fillStyle='#ff0040';put(-o.gl);ctx.fillStyle='#00eaff';put(o.gl);ctx.fillStyle=f}put()}
+else if(o.type==='img'){const i=edFx(o);if(i){if(o.neon){ctx.shadowColor=o.col;ctx.shadowBlur=o.neon;ctx.drawImage(i,-w/2,-h/2,w,h);ctx.drawImage(i,-w/2,-h/2,w,h);flat()}if(o.gl){ctx.globalAlpha=o.op*.7;ctx.drawImage(edTint(i.key,i,'#ff0040'),-w/2-o.gl,-h/2,w,h);ctx.drawImage(edTint(i.key,i,'#00eaff'),-w/2+o.gl,-h/2,w,h);ctx.globalAlpha=o.op*.85}shade();if(out){const t=edTint(i.key,i,o.oc);for(let n=0;n<24;n++){const g=n/24*2*Math.PI;ctx.drawImage(t,-w/2+Math.cos(g)*out,-h/2+Math.sin(g)*out,w,h);flat()}}ctx.drawImage(i,-w/2,-h/2,w,h)}}
+else if(o.type==='line'||o.type==='arrow'){if(o.neon){ctx.shadowColor=o.col;ctx.shadowBlur=o.neon}else shade();ctx.fillRect(-w/2,-h*.14,w*(o.type==='arrow'?.82:1),h*.28);if(o.type==='arrow')path(ctx,[[w/2,0],[w/2-h*1.1,-h/2],[w/2-h*1.1,h/2]]),ctx.fill()}
+else if(o.type==='rect')ctx.fillRect(-w/2,-h/2,w,h);else if(o.type==='circle'){ctx.beginPath();ctx.arc(0,0,w/2,0,7);ctx.fill()}
+else{const n=S.shape;const pts=o.type==='star'?P(poly.star):[...Array(100)].map((_,i)=>{const t=i/100*2*Math.PI;return[Math.sin(t)**3,-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))/17]});path(ctx,pts.map(([x,y])=>[x*w/2,y*h/2]));ctx.fill()}
+ctx.restore()}
+function editor(){const [W,H]=$('edsize').value.split('x').map(Number);size(W,H);if(!$('edclear').checked){ctx.fillStyle=$('edbg').value;ctx.fillRect(0,0,W,H)}
+doc.forEach(edDraw);const g=grab&&grab.mode==='move'&&doc[eds];if(g){ctx.save();ctx.strokeStyle='#f0f';ctx.lineWidth=W/600;ctx.beginPath();if(g.x===W/2){ctx.moveTo(W/2,0);ctx.lineTo(W/2,H)}if(g.y===H/2){ctx.moveTo(0,H/2);ctx.lineTo(W,H/2)}ctx.stroke();ctx.restore()}const o=doc[eds];if(o){const [w,h]=edBox(o),u=W/900;ctx.save();ctx.translate(o.x,o.y);ctx.rotate(o.r*Math.PI/180);ctx.strokeStyle='#38bdf8';ctx.lineWidth=2*u;ctx.setLineDash([8*u,6*u]);ctx.strokeRect(-w/2,-h/2,w,h);ctx.setLineDash([]);ctx.fillStyle='#38bdf8';ctx.fillRect(w/2-9*u,h/2-9*u,18*u,18*u);ctx.restore()}}
+function edPick(i){eds=i;const o=doc[i];if(!o)return;$('edtext').value=o.text||'';$('edcolor').value=o.col;$('edfont').value=o.font||'Russo One';$('edscale').value=o.s*100;$('edrot').value=o.r;$('edop').value=o.op*100;$('edout').value=o.out||0;$('edoc').value=o.oc||'#000000';$('edsh').value=o.sh||0;for(const [id,k,d] of FX){const e=$(id);if(e.type==='checkbox')e.checked=!!o[k];else e.value=o[k]??d}}
+const FX=[['fxbr','br',100],['fxco','co',100],['fxtone','tone',''],['fxbl','bl',0],['fxpx','px',0],['fxneon','neon',0],['fxgl','gl',0],['fxmir','mir',false],['fxcir','cir',false],['fxnoise','noise',false],['fxduo','duo',false],['fxd1','d1','#1e1b4b'],['fxd2','d2','#f472b6'],['fxcurve','curve',0],['fxcl','cl',0],['fxcr','cr',0],['fxct','ct',0],['fxcb','cb',0]];
+function edAdd(type,extra){edMark();const [W,H]=$('edsize').value.split('x').map(Number);doc.push({type,x:W/2,y:H/2,s:H<300?.5:1,r:0,op:1,col:$('edcolor').value,text:type==='text'?'ТЕКСТ':'',font:$('edfont').value,...extra});edPick(doc.length-1);edSave()}
+function edPoint(e){const r=cv.getBoundingClientRect(),z=Math.min(r.width/cv.width,r.height/cv.height);return[(e.clientX-r.left-(r.width-cv.width*z)/2)/z,(e.clientY-r.top-(r.height-cv.height*z)/2)/z]}
+const local=(o,x,y)=>{const t=-o.r*Math.PI/180,dx=x-o.x,dy=y-o.y;return[dx*Math.cos(t)-dy*Math.sin(t),dx*Math.sin(t)+dy*Math.cos(t)]};
+cv.addEventListener('pointerdown',e=>{if(tab!==10)return;const [x,y]=edPoint(e),u=cv.width/900;cv.setPointerCapture(e.pointerId);
+const o=doc[eds];if(o){const [w,h]=edBox(o),[lx,ly]=local(o,x,y);if(Math.abs(lx-w/2)<24*u&&Math.abs(ly-h/2)<24*u){edMark();if(o.lock)return;grab={mode:'size',d:Math.hypot(lx,ly)||1,s:o.s};return}}
+for(let i=doc.length-1;i>=0;i--){const [w,h]=edBox(doc[i]),[lx,ly]=local(doc[i],x,y);if(Math.abs(lx)<=w/2&&Math.abs(ly)<=h/2){edMark();edPick(i);if(doc[i].lock)return say('Слоят е заключен.');grab={mode:'move',dx:x-doc[i].x,dy:y-doc[i].y};return}}eds=-1});
+cv.addEventListener('pointermove',e=>{const o=doc[eds];if(tab!==10||!grab||!o)return;const [x,y]=edPoint(e);if(grab.mode==='move'){o.x=x-grab.dx;o.y=y-grab.dy;if(Math.abs(o.x-cv.width/2)<cv.width*.012)o.x=cv.width/2;if(Math.abs(o.y-cv.height/2)<cv.height*.018)o.y=cv.height/2}else{const [lx,ly]=local(o,x,y);o.s=Math.max(.05,Math.min(8,grab.s*Math.hypot(lx,ly)/grab.d));$('edscale').value=o.s*100}});
+['pointerup','pointercancel'].forEach(n=>cv.addEventListener(n,()=>{if(grab){grab=null;edSave()}}));
+cv.style.touchAction='none';
+function other(){if(tab===10)return editor();if(tab===8)return scene();if(tab===7)return more();if(tab===9)return size(1,1);if(tab===5){size(500,500);return emote(ctx)}if(tab===6)return timer();const [a,b]=cols(),logo=tab===1&&$('kind1').value==='Лого';
+if(tab===4)return extra(a,b);
+const [w,h]=tab===2?[1920,1080]:tab===3?[1200,675]:logo?[800,800]:[640,ph(panels[sel])];
+if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
+ctx.clearRect(0,0,w,h);
+if(logo){ctx.lineWidth=24;ctx.strokeStyle=a;path(ctx,P(poly.hex).map(([x,y])=>[400+x*370,400+y*370]));ctx.fillStyle='#09090c';ctx.fill();ctx.stroke();text($('title').value.slice(0,3),400,350,230,b,560);text($('sub').value,400,530,66,a,520);return}
+ctx.fillStyle='#09090c';ctx.fillRect(0,0,w,h);
+if(tab===2){if(bg&&bg.width){const k=Math.max(w/bg.width,h/bg.height);ctx.drawImage(bg,(w-bg.width*k)/2,(h-bg.height*k)/2,bg.width*k,bg.height*k);ctx.fillStyle='#0009';ctx.fillRect(0,0,w,h)}
+ctx.save();ctx.globalAlpha=.09;ctx.fillStyle=a;for(let x=-1400+Date.now()/25%240;x<w;x+=240){path(ctx,[[x,h],[x+110,h],[x+1190,0],[x+1080,0]]);ctx.fill()}ctx.restore()}
+ctx.strokeStyle=a;ctx.lineWidth=w/120;ctx.strokeRect(w/60,w/60,w-w/30,h-w/30);
+if(tab===1){panel(ctx,panels[sel])}
+else if(tab===3)card(a,b);
+else if($('kind2').value==='Match'){text($('ta').value,480,380,90,b,760);text($('tb').value,1440,380,90,b,760);text($('sa').value,480,660,300,a);text($('sb').value,1440,660,300,a);text('VS',960,540,100,b)}
+else{text($('stitle').value||$('kind2').value.toUpperCase(),960,440,150,b,1700);const left=Math.max(0,Math.ceil((end-Date.now())/1000));if(end)text(`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`,960,680,180,a);text($('ssub').value,960,930,60,a,1700)}}
+$('timer').onclick=()=>end=Date.now()+$('mins').value*60000;
+function gif(frames,w,h,delay){const out=[],w16=v=>out.push(v&255,v>>8&255),str=t=>[...t].forEach(c=>out.push(c.charCodeAt(0)));
+str('GIF89a');w16(w);w16(h);out.push(0xF7,0,0);for(let i=0;i<256;i++)i<252?out.push(Math.round(Math.floor(i/42)*51),Math.round(Math.floor(i/6)%7*42.5),i%6*51):out.push(0,0,0);
+out.push(0x21,0xFF,11);str('NETSCAPE2.0');out.push(3,1,0,0,0);
+for(const d of frames){out.push(0x21,0xF9,4,9);w16(delay);out.push(255,0,0x2C);w16(0);w16(0);w16(w);w16(h);out.push(0,8);
+const bytes=[];let cur=0,bits=0,size=9,next=258,dict=new Map();const emit=c=>{cur|=c<<bits;bits+=size;while(bits>=8){bytes.push(cur&255);cur>>>=8;bits-=8}};
+const px=i=>d[i*4+3]<128?255:Math.round(d[i*4]/51)*42+Math.round(d[i*4+1]/42.5)*6+Math.round(d[i*4+2]/51);
+emit(256);let pre=px(0);for(let i=1;i<w*h;i++){const c=px(i),key=pre*256+c,hit=dict.get(key);if(hit!==undefined){pre=hit;continue}emit(pre);if(next<4096){dict.set(key,next);if(next===1<<size&&size<12)size++;next++}else{emit(256);dict=new Map();size=9;next=258}pre=c}
+emit(pre);emit(257);if(bits)bytes.push(cur&255);for(let i=0;i<bytes.length;i+=255){const part=bytes.slice(i,i+255);out.push(part.length);for(const x of part)out.push(x)}out.push(0)}
+out.push(0x3B);return new Blob([new Uint8Array(out)],{type:'image/gif'})}
+async function save(){const f=$('fmt').value;
+if(f==='PNG')return dl('studio.png',cv.toDataURL());
+if(f==='WEBP'){const u=cv.toDataURL('image/webp',.95);return u.startsWith('data:image/webp')?dl('studio.webp',u):say('Този браузър не записва WEBP. Ползвайте Chrome или Edge.')}
+$('png').disabled=true;say('Правя GIF, изчакайте около 3 секунди…');
+try{const k=Math.min(1,640/Math.max(cv.width,cv.height)),w=Math.round(cv.width*k),h=Math.round(cv.height*k),c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true}),frames=[];
+for(let i=0;i<20;i++){x.clearRect(0,0,w,h);x.drawImage(cv,0,0,w,h);frames.push(x.getImageData(0,0,w,h).data);await new Promise(r=>setTimeout(r,100))}
+const u=URL.createObjectURL(gif(frames,w,h,10)),a=document.createElement('a');a.href=u;a.download='studio.gif';document.body.append(a);a.click();a.remove();offer(u,'studio.gif','image/gif');say('GIF файлът е готов.')}
+catch(e){say('GIF файлът не се получи: '+e.message)}finally{$('png').disabled=false}}
+$('png').onclick=()=>{if(tab===10){sel=-1;editor()}save()};
+function connect(){const url=$('chan').value.trim();if(ws)ws.close();if(!url)return;
+if(url.includes('discord.com')){$('chan').value='';return say('Това е Discord webhook, не адресът на Kick моста. Изтрих го от полето.')}
+if(!url.includes('/events?key='))return say('Адресът трябва да е във вида https://вашият-мост/events?key=...');
+try{ws=new EventSource(url)}catch(e){return say('Невалиден адрес.')}
+ws.onopen=()=>say('Свързано с Kick моста.');ws.onerror=()=>say('Няма връзка с моста.');
+ws.onmessage=m=>{const e=JSON.parse(m.data);
+if(e.type==='follow'){add(1,0);fire('af',e.name,1);goalAdd('последов',1)}
+else if(e.type==='sub'){n.a++;fire('as',e.name,e.n);goalAdd('sub',e.n);ui()}
+else if(e.type==='kicks'){fire('ad',e.name,e.n+' KICKs');goalAdd('kicks',e.n)}
+else if(e.type==='chat')chat=[...chat,[e.name,e.text,e.color]].slice(-9)}}
+$('link').onclick=connect;
+names.forEach(n=>$('cshape').add(new Option(n,n)));
+const CF=[['cshape','shape',''],['cn','name',''],['cz','z',100],['cpx','px',0],['cpanv','py',0],['cbr','br',100],['cmir','mir',false]],ci=()=>S.dual?+$('camk').value:0;
+const camForm=()=>{const o=cc(ci());CF.forEach(([id,k,d])=>{const e=$(id);if(e.type==='checkbox')e.checked=!!o[k];else e.value=o[k]??d});$('cown').checked=!!o.col;if(o.col)$('ccol').value=o.col;$('csz').value=(S.pos?S.pos[ci()].s:540)/10.8;$('camk').hidden=!S.dual};
+CF.forEach(([id,k])=>{$(id).addEventListener('input',()=>{const e=$(id);cc(ci())[k]=e.type==='checkbox'?e.checked:e.type==='range'?+e.value:e.value});$(id).addEventListener('change',commit)});
+['cown','ccol'].forEach(id=>$(id).addEventListener('input',()=>{if(id==='ccol')$('cown').checked=true;cc(ci()).col=$('cown').checked?$('ccol').value:'';commit()}));
+$('csz').oninput=()=>{$('lay').value='free';camRects()[ci()].s=$('csz').value*10.8};$('csz').onchange=commit;
+$('camk').onchange=camForm;
+$('swap').onclick=()=>{if(!S.dual)return say('Първо изберете „Две камери“.');cc(0);S.c.reverse();[video,video2]=[video2,video];const a=$('dev1').value;$('dev1').value=$('dev2').value;$('dev2').value=a;commit();camForm();say('Камерите са разменени.')};
+$('shotc').onclick=()=>{const c=document.createElement('canvas');c.width=c.height=1080;const safe=S.safe;S.safe=false;draw(c.getContext('2d'),'view',0);S.safe=safe;dl('camera.png',c.toDataURL())};
+let move=null;const at=e=>{const r=cv.getBoundingClientRect(),z=Math.min(r.width,r.height)/1080;return[(e.clientX-r.left-(r.width-1080*z)/2)/z,(e.clientY-r.top-(r.height-1080*z)/2)/z]};
+cv.addEventListener('pointerdown',e=>{if(tab!==0||!S.dual)return;const [x,y]=at(e),rs=camRects();for(const k of [1,0]){const r=rs[k];if(x>=r.x&&x<=r.x+r.s&&y>=r.y&&y<=r.y+r.s){if($('lay').value!=='free'){S.pos=rs.map(v=>({...v,s:Math.min(v.s,700)}));$('lay').value='free'}$('camk').value=k;camForm();const p=S.pos[k];move={k,dx:x-p.x,dy:y-p.y};cv.setPointerCapture(e.pointerId);break}}});
+cv.addEventListener('pointermove',e=>{if(!move||tab!==0)return;const [x,y]=at(e),p=S.pos[move.k];p.x=Math.max(0,Math.min(1080-p.s,x-move.dx));p.y=Math.max(0,Math.min(1080-p.s,y-move.dy))});
+['pointerup','pointercancel'].forEach(n=>cv.addEventListener(n,()=>{if(move){move=null;commit()}}));
+$('ncam').addEventListener('change',()=>setTimeout(camForm));setTimeout(camForm,50);
+const camUI=()=>{const two=$('ncam').value==='2';S.dual=two;$('dev2').hidden=$('lay').hidden=!two;ui()};
+$('ncam').onchange=()=>{camUI();commit();if(video)startCams()};$('dev1').onchange=$('dev2').onchange=()=>{if(video)startCams()};setTimeout(()=>{$('ncam').value=S.dual?'2':'1';camUI();listCams()});
+document.querySelectorAll('[data-add]').forEach(e=>e.onclick=()=>edAdd(e.dataset.add));
+$('edimg').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const k=Math.min(1,1400/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);edAdd('img',{src:c.toDataURL()})};i.src=r.result};r.readAsDataURL(f);e.target.value=''};
+const edSet=(id,fn)=>{$(id).addEventListener('pointerdown',edMark);$(id).addEventListener('input',()=>{const o=doc[eds];if(o){fn(o,$(id).value);edSave()}})};
+edSet('edtext',(o,v)=>o.text=v);edSet('edcolor',(o,v)=>o.col=v);edSet('edfont',(o,v)=>o.font=v);edSet('edscale',(o,v)=>o.s=v/100);edSet('edrot',(o,v)=>o.r=+v);edSet('edop',(o,v)=>o.op=v/100);
+const edDo=fn=>()=>{if(!doc[eds])return say('Първо изберете елемент върху платното.');edMark();fn(doc[eds]);edSave()};
+const swap=d=>edDo(()=>{const j=eds+d;if(j<0||j>=doc.length)return;[doc[eds],doc[j]]=[doc[j],doc[eds]];eds=j});
+edSet('edout',(o,v)=>{o.out=+v;o.oc=$('edoc').value});edSet('edoc',(o,v)=>o.oc=v);edSet('edsh',(o,v)=>o.sh=+v);
+const mid=(x,y)=>edDo(o=>{if(x)o.x=cv.width/2;if(y)o.y=cv.height/2});$('edcx').onclick=mid(1,0);$('edcy').onclick=mid(0,1);$('edcc').onclick=mid(1,1);
+const T_=(text,x,y,sz,col,font='Russo One')=>({type:'text',text,x,y,s:sz,r:0,op:1,col,font,out:6,oc:'#000000',sh:20}),R_=(type,x,y,sz,col,op=1,r=0)=>({type,x,y,s:sz,r,op,col});
+const TPL={banner:['1200x480','#0b0f24',()=>[R_('circle',1060,90,1.8,'#0a6cff',.5),R_('rect',120,440,1.5,'#ff2bd6',.6,25),T_('ВАШЕТО ИМЕ',600,200,1.3,'#ffffff'),T_('kick.com/вашият-канал',600,340,.45,'#53fc18')]],
+thumb:['1280x720','#ff2a2a',()=>[R_('rect',1100,360,3.4,'#000000',.85,12),R_('star',1080,200,1.2,'#ffe600',1,15),T_('НЕВЕРОЯТЕН',520,260,1.3,'#ffffff','Dela Gothic One'),T_('МОМЕНТ!',460,450,1.6,'#ffe600','Dela Gothic One')]],
+offline:['1920x1080','#05060c',()=>[R_('circle',300,200,2.6,'#0a6cff',.35),R_('circle',1650,900,3,'#9333ea',.35),T_('ОФЛАЙН',960,430,2.4,'#ffffff'),T_('Следващ стрийм: събота, 20:00',960,660,.6,'#53fc18'),T_('Последвайте, за да не пропуснете',960,780,.5,'#ffffff')]]};
+[['discord','Discord банер','960x540','#313a9c',['ИМЕТО НА СЪРВЪРА','Влез и се запознай','discord.gg/вашият-код']],['youtube','YouTube банер','2560x1440','#7f1d1d',['ИМЕТО НА КАНАЛА','Нови видеа всяка седмица','Абонирай се']],['tiktok','TikTok корица','1080x1920','#111827',['ГЛЕДАЙ','ТОВА','Част 1']],['panel','Панел','640x200','#07142e',['ЗА МЕН']],['cup','Турнир','1080x1350','#14532d',['ТУРНИР','Събота, 20:00','Награден фонд: ...','Записване в Discord']],['gift','Giveaway','1080x1080','#581c87',['GIVEAWAY','Награда: ...','Следвай и пиши в чата','Край: неделя']],['bday','Рожден ден','1080x1080','#9d174d',['ЧЕСТИТ','РОЖДЕН ДЕН!','Име']],['match','Резултат','1280x720','#1f2937',['КРАЙ НА МАЧА','ОТБОР А  2 : 1  ОТБОР Б','Благодарим ви']],['subm','Абонат на месеца','1080x1080','#713f12',['АБОНАТ НА МЕСЕЦА','Име','Благодаря за подкрепата!']],['clips','Топ клипове','1080x1920','#0c4a6e',['ТОП 5','1. ...','2. ...','3. ...','4. ...','5. ...']]].forEach(([id,name,size,bg,lines])=>{const [W,H]=size.split('x').map(Number),step=H*.72/lines.length;
+TPL[id]=[size,bg,()=>[R_('circle',W*.92,H*.08,Math.min(W,H)/520,'#ffffff',.12),R_('circle',W*.06,H*.94,Math.min(W,H)/430,'#000000',.3),...lines.map((t,i)=>{let z=Math.min(W*.86/(t.length*72),step/(i?190:135));return{...T_(t,W/2,lines.length===1?H/2:H*.16+step*(i+.5),z,i?'#ffffff':'#ffe600'),out:6*Math.min(1,z),sh:20*Math.min(1,z)}})]];
+const e=document.createElement('button');e.textContent=name;e.dataset.tpl=id;document.querySelector('[data-tpl]').parentElement.append(e)});
+const setCanvas=(size,bg,clear)=>{$('edsize').value=size;$('edbg').value=bg;$('edclear').checked=clear};
+document.querySelectorAll('[data-tpl]').forEach(e=>e.onclick=()=>{const [size,bg,make]=TPL[e.dataset.tpl];edMark();setCanvas(size,bg,false);doc=make();eds=-1;edSave();say('Щракнете върху надпис, за да го смените. „Отмени“ връща предишното.')});
+$('edexp').onclick=()=>dl('project.json','data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify({app:'yced',size:$('edsize').value,bg:$('edbg').value,clear:$('edclear').checked,doc})));
+$('edopen').onchange=async e=>{const file=e.target.files[0];e.target.value='';if(!file)return;try{const p=JSON.parse(await file.text());const ok=p.app==='yced'&&Array.isArray(p.doc)&&p.doc.every(o=>['text','img','rect','circle','star','heart','line','arrow'].includes(o.type)&&(o.type!=='img'||String(o.src).startsWith('data:image/')));if(!ok)throw 0;if(p.doc.some(o=>o.orig&&!String(o.orig).startsWith('data:image/')))throw 0;edMark();setCanvas(p.size,p.bg,!!p.clear);doc=p.doc;eds=-1;edSave();say('Проектът е отворен.')}catch(x){say('Този файл не е валиден проект.')}};
+for(const [id,k] of FX)edSet(id,(o,v)=>{const e=$(id);o[k]=e.type==='checkbox'?e.checked:e.type==='range'?+v:v;if(k==='duo'){o.d1=$('fxd1').value;o.d2=$('fxd2').value}});
+$('edlock').onclick=edDo(o=>{o.lock=!o.lock;say(o.lock?'Слоят е заключен.':'Слоят е отключен.')});
+$('edup').onclick=swap(1);$('eddown').onclick=swap(-1);$('eddup').onclick=edDo(o=>{doc.push({...o,x:o.x+30,y:o.y+30});eds=doc.length-1});
+$('eddel').onclick=edDo(o=>{if(o.lock)return say('Слоят е заключен.');doc.splice(eds,1);eds=-1});$('ednew').onclick=()=>{edMark();doc=[];eds=-1;edSave()};
+$('edundo').onclick=()=>{if(hist2.length){doc=JSON.parse(hist2.pop());eds=-1;edSave()}};
+$('edcut').onclick=edDo(o=>{if(o.type!=='img')return say('Изберете картинка.');o.orig=o.orig||o.src;const i=edPic(o.orig);if(!i.width)return say('Картинката още се зарежда.');o.src=cutBg(i,+$('edtol').value).toDataURL()});
+$('edorig').onclick=edDo(o=>{if(o.orig)o.src=o.orig});
+$('ecut').onclick=()=>{if(!eimg)return say('Първо качете картинка.');eimg=trim(cutBg(eimg,+$('edtol').value))};
+addEventListener('keydown',e=>{if(tab!==10||!doc[eds]||e.target.matches('input,textarea,select'))return;const step={ArrowLeft:[-5,0],ArrowRight:[5,0],ArrowUp:[0,-5],ArrowDown:[0,5]}[e.key];if(step){e.preventDefault();doc[eds].x+=step[0];doc[eds].y+=step[1];edSave()}else if(e.key==='Delete')$('eddel').click()});
+$('png').addEventListener('pointerdown',()=>{if(tab===10)eds=-1});$('zip').onclick=zipAll;
+const GR={'Игри':['Колело на късмета','Томбола','Bingo','Слот машина','Анкета'],
+'Overlay за игри':['Игрален overlay','CS2 overlay','Valorant overlay','GTA RP overlay','Minecraft overlay','Fortnite overlay','League overlay','Ранг брояч','Мисии','Speedrun таймер'],
+'Картинки':['Офлайн картинка','YouTube миниатюра','TikTok / Reels корица','Аватар с рамка','Воден знак','График за мрежите','Описание и правила','Мийм','Фон за телефон','Обявяване на стрийм','Цели за месеца','Модератори'],
+'Ефекти за OBS':['Анимиран фон','Сняг','Дъжд','Конфети','Коледен overlay','Хелоуин overlay','Преход между сцени'],
+'Ленти и рамки':['Долна лента','Въртящи се мрежи','Бягащ текст','Just Chatting overlay','Рамка за чат','Субтитри карта','Прогрес лента','Време на живо'],
+'Помощници':['Subathon таймер','Напомняне за вода','Pomodoro','OBS помощник','Аудио визуализатор']};
+const known=Object.values(GR).flat(),rest=Object.keys(X).filter(k=>!known.includes(k));if(rest.length)GR['Други']=rest;
+function fill(q='',only){const cur=$('xk').value;q=q.trim().toLowerCase();$('xk').replaceChildren();
+Object.entries(GR).forEach(([g,list])=>{if(only&&g!==only)return;const m=list.filter(k=>X[k]&&(k+' '+g).toLowerCase().includes(q));if(!m.length)return;const o=document.createElement('optgroup');o.label=g;m.forEach(k=>o.append(new Option(k,k)));$('xk').append(o)});
+if([...$('xk').options].some(o=>o.value===cur))$('xk').value=cur;return $('xk').value!==cur}
+fill();$('find').oninput=()=>{const changed=fill($('find').value);say($('xk').options.length?'':'Няма намерен шаблон.');if(changed&&$('xk').value)$('xk').onchange()};
+const lab=()=>{const k=$('xk').value;$('xa').hidden=!['Колело на късмета','Томбола','Subathon таймер','Bingo','Конфети','Аудио визуализатор','Слот машина','Анкета','Pomodoro','Speedrun таймер','Ранг брояч','Мисии'].includes(k);$('xa').textContent={'Колело на късмета':'Завърти','Томбола':'Изтегли победител','Subathon таймер':'+5 минути','Bingo':'Изчисти','Конфети':'Пусни конфети','Аудио визуализатор':'Включи микрофона','Слот машина':'Завърти','Анкета':'Нулирай гласовете','Pomodoro':'Старт / Стоп','Speedrun таймер':'Старт / Стоп','Ранг брояч':'Нулирай','Мисии':'Изчисти'}[k]||'';$('xc').hidden=k!=='Описание и правила';spin=null;win=''};
+$('xk').onchange=lab;lab();$('xa').onclick=act;cv.onclick=e=>{if(tab===7)act(e)};
+$('xc').onclick=async()=>{try{await navigator.clipboard.writeText(about());say('Копирано.')}catch(e){say('Копирането не мина.')}};
+const setX=src=>{ximg=new Image();ximg.src=src};
+$('xi').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>setX(r.result);r.readAsDataURL(f);e.target.value=''};
+[['Неон синьо','#0a6cff','#ffffff'],['Kick зелено','#53fc18','#ffffff'],['Червено','#dc2626','#ffffff'],['Лилаво','#9333ea','#f0abfc'],['Злато','#eab308','#fff7d6'],['Розово','#ec4899','#67e8f9'],['Коледа','#dc2626','#16a34a'],['Хелоуин','#f97316','#7c3aed']].forEach(([n,a,b])=>{const e=document.createElement('button');e.textContent=n;e.onclick=()=>{$('c1').value=a;$('c2').value=b;S.theme=2;commit();gallery()};$('th').append(e)});
+$('go').onclick=()=>run(true);$('pa').onclick=()=>run(false);$('rs').onclick=()=>{acc=0;on=false};
+const shotE=n=>{const c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d');x.imageSmoothingQuality='high';const big=document.createElement('canvas');big.width=big.height=500;emote(big.getContext('2d'));x.drawImage(big,0,0,n,n);return c.toDataURL()};
+function sizes(){$('sizes').hidden=tab!==5;if(tab!==5)return;$('sizes').replaceChildren(...[500,112,56,28].map(n=>{const e=document.createElement('button'),i=new Image();i.src=shotE(n);i.width=Math.min(n,112);e.append(i,document.createElement('br'),n+'×'+n+' ⬇');e.onclick=()=>dl(`${$('ek').value==='Емоте'?'emote':'badge'}-${n}.png`,i.src);return e}))}
+function trim(img){const k=Math.min(1,1000/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.max(1,img.width*k|0);c.height=Math.max(1,img.height*k|0);const x=c.getContext('2d');x.drawImage(img,0,0,c.width,c.height);
+const d=x.getImageData(0,0,c.width,c.height).data;let l=c.width,t=c.height,r=-1,bt=-1;for(let y=0;y<c.height;y++)for(let X=0;X<c.width;X++)if(d[(y*c.width+X)*4+3]>10){l=Math.min(l,X);r=Math.max(r,X);t=Math.min(t,y);bt=Math.max(bt,y)}
+if(r<0)return c;const o=document.createElement('canvas');o.width=r-l+1;o.height=bt-t+1;o.getContext('2d').drawImage(c,-l,-t);return o}
+$('ei').onchange=e=>{const f=e.target.files[0];if(!f)return;const i=new Image();i.onload=()=>{eimg=trim(i);$('eb').value='Без фон';$('ez').value=100;sizes()};i.onerror=()=>say('Това не е картинка.');i.src=URL.createObjectURL(f);e.target.value=''};
+document.addEventListener('input',sizes);document.addEventListener('click',sizes);
+$('ex').onclick=()=>eimg=null;
+$('es').onclick=()=>[500,112,56,28].forEach((n,i)=>setTimeout(()=>dl(`${$('ek').value==='Емоте'?'emote':'badge'}-${n}.png`,shotE(n)),i*400));
+const setAv=src=>{av=new Image();av.src=src};
+$('av').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>setAv(r.result);r.readAsDataURL(f)};
+['c1','c2'].forEach(i=>{$(i).oninput=()=>{S.theme=2;ui()};$(i).onchange=()=>{commit();gallery()}});
+$('exp').onclick=()=>file('preset.json',JSON.stringify(preset()),'application/json');
+$('imp').onchange=async e=>{try{const p=JSON.parse(await e.target.files[0].text());S={...def,...p.S};$('gf').value=p.gf;$('ge').value=p.ge;$('chan').value=p.chan;(p.v||[]).forEach((v,i)=>$(F[i]).value=v);if(p.av)setAv(p.av);if(p.bg)setBg(p.bg);commit();say('Preset-ът е зареден.')}catch(x){say('Файлът не е валиден preset.')}};
+document.querySelectorAll('[data-al]').forEach(e=>e.onclick=()=>{$('kind4').value='Алерти';fire(e.dataset.al,'Тест',e.dataset.al==='ad'?'5€':10)});
+const setBg=src=>{bg=new Image();bg.src=src};
+$('bg').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>setBg(r.result);r.readAsDataURL(f)};
+$('gl').oninput=saveGoals;
+const HELP=[`<h2>Как се започва</h2><p>1. Изберете цветове горе.<br>2. Направете панели и картинки.<br>3. Натиснете „Свали всичко (ZIP)“.</p><h2>OBS</h2><p>Свалете файла с „Browser Source“. В OBS: Sources → + → Browser → Local file.<br>Камера рамка 1080×1080, таймер 600×220, алерт 800×300, екрани и overlay 1920×1080.<br>Алертите и головете не се свързват с Kick: задействат се само ръчно.</p><h2>Kick</h2><p>Отворете канала си, изберете редакция на панелите, качете PNG и добавете линк. Офлайн картинката и банерът се качват от настройките на канала. Проверете изискваните размери там.</p>`,
+`<h2>Getting started</h2><p>1. Pick your colors at the top.<br>2. Make panels and images.<br>3. Press “Download all (ZIP)”.</p><h2>OBS</h2><p>Save the file with “Browser Source”. In OBS: Sources → + → Browser → Local file.<br>Camera frame 1080×1080, timer 600×220, alert 800×300, screens and overlays 1920×1080.<br>Alerts and goals are not connected to Kick: you trigger them by hand.</p><h2>Kick</h2><p>Open your channel, edit the panels, upload a PNG and add a link. Upload the offline image and banner in the channel settings. Check the required sizes there.</p>`];
+const DICT=[["Брояч", "Auto counters"], ["Последователи", "Follows"], ["Серия", "Streak"], ["Пробен follow (+1)", "Test Follow (+1)"], ["Пробен подарък (+5€)", "Test Gift (+5€)"], ["Пробен sub (+3€)", "Test Sub (+3€)"], ["Камера и обръщане", "Camera & flip"], ["Включи камерите", "Turn cameras on"], ["Обърни ↔", "Flip X"], ["Обърни ↕", "Flip Y"], ["Снимка", "IMG"], ["Безопасна зона", "Safe Zone"], ["Линии", "Scanlines"], ["Само маска", "Pure Mask"], ["Цели отдолу", "Z: HUD"], ["24 форми", "24 shapes"], ["Рамка и анимация", "Frame & anim"], ["Двойна рамка", "Double"], ["Единична", "Single"], ["Уголена", "HUD"], ["Без", "None"], ["Огън", "Fire"], ["Пунктир", "Dash"], ["Неподвижна", "Static"], ["Пулсираща", "Pulse"], ["Обикаляща", "Sweep"], ["Геометрия и 3D наклон", "Geometry & 3D tilt"], ["Маска PNG", "PNG Mask"], ["Рамка PNG", "PNG Overlay"], ["Файл за OBS", "Browser Source HTML"], ["Копирай CSS", "Copy CSS"], ["Запази настройките", "Save Preset"], ["Случайно", "Chaos"], ["Ч/Злато/Лилаво", "B/Gold/Purple"], ["Ч/Б/Ч", "B/W/R"], ["Частици", "Particles"], ["Една камера", "One camera"], ["Две камери", "Two cameras"], ["Една до друга", "Side by side"], ["Малка в ъгъла", "Picture in picture"], ["Суперкръг", "squircle"], ["Заоблена", "rounded"], ["Портрет", "portrait"], ["Техно", "tech"], ["Асиметрична", "asym"], ["Кръг", "circle"], ["Хапче", "pill"], ["Арка", "arch"], ["Листо", "leaf"], ["Скосена", "slant"], ["Трапец", "trapezoid"], ["Фаска", "chamfer"], ["Шестоъгълник", "hex"], ["Осмоъгълник", "octagon"], ["Петоъгълник", "pentagon"], ["Триъгълник", "triangle"], ["Ромб", "diamond"], ["Щит", "shield"], ["Билет", "ticket"], ["Звезда", "star"], ["Сърце", "heart"], ["Кръст", "cross"], ["Корона", "crown"], ["Балонче", "bubble"],['Панели и лога','Panels & Logos'],['Камера и голове','Cam & Auto Goals'],['Алерти, голове и чат','Alerts, Goals & Chat'],['Емоти и значки','Emotes & Badges'],['Таймер','Timer'],['Още','More'],['Сцена','Scene'],['Упътване','Guide'],['Свали всичко (ZIP)','Download all (ZIP)'],['Свали','Download'],['Начало','Home'],['Какво искате да направите?','What do you want to make?'],['Панели','Panels'],['Камера','Camera'],['Игри','Games'],['за профила в Kick','for your Kick profile'],['рамка и цели за OBS','frame and goals for OBS'],['follow, sub и чат','follow, sub and chat'],['колело, томбола, анкета','wheel, raffle, poll'],['Всички инструменти','All tools'],['Browser Source за OBS','Browser Source for OBS'],['Къстъм','Custom'],['Картинка','Image'],['Копирай текста','Copy text'],['Махни картинката','Remove image'],['Картинка за панела','Panel image'],['+ Нов панел','+ New panel'],['Изтрий панела','Delete panel'],['Свали всички панели','Download all panels'],['Панел','Panel'],['Лого','Logo'],['Алерти','Alerts'],['Голове','Goals'],['Чат','Chat'],['Стил','Style'],['Неон панел','Neon panel'],['Неон','Neon'],['Стъкло','Glass'],['Плътен','Solid'],['Градиент','Gradient'],['Плъзгане','Slide'],['Подскачане','Bounce'],['Със звук','Sound on'],['Без звук','Sound off'],['Емоте','Emote'],['Sub значка','Sub badge'],['Без фон','No background'],['Кръг','Circle'],['Щит','Shield'],['Звезда','Star'],['Отброяване','Countdown'],['Хронометър','Stopwatch'],['Часовник','Clock'],['Старт','Start'],['Пауза','Pause'],['Нулирай','Reset'],['Цветови теми (29)','Color themes'],['Камера рамка','Camera frame'],['Алерт','Alert'],['Долна лента','Lower third'],['Върни по подразбиране','Reset layout'],['Хванете и влачете елементите върху сцената, за да ги наредите.','Drag the elements on the scene to arrange them.'],['Офлайн картинка','Offline image'],['YouTube миниатюра','YouTube thumbnail'],['TikTok / Reels корица','TikTok / Reels cover'],['Аватар с рамка','Framed avatar'],['Воден знак','Watermark'],['Въртящи се мрежи','Rotating socials'],['Бягащ текст','Ticker'],['Преход между сцени','Scene transition'],['Игрален overlay','Game overlay'],['Рамка за чат','Chat frame'],['Колело на късмета','Wheel of fortune'],['Томбола','Raffle'],['График за мрежите','Social schedule'],['Описание и правила','Description and rules']];
+let lang=0;document.querySelectorAll('option').forEach(o=>o.value=o.value);
+const SL={Radius:'Радиус',Glow:'Сияние',Vignette:'Винетка','Tilt X':'Наклон X','Tilt Y':'Наклон Y'};
+function setLang(v){lang=v;document.querySelectorAll('[data-s]').forEach(e=>{e.dataset.en=e.dataset.en||e.dataset.l;e.dataset.l=v?e.dataset.en:SL[e.dataset.en]||e.dataset.en});ui();$('lang').textContent=v?'BG':'EN';$('t9').innerHTML=HELP[v];const map=new Map(DICT.map(([b,e])=>v?[b,e]:[e,b]));
+const walk=document.createTreeWalker(document.querySelector('main').parentNode,NodeFilter.SHOW_TEXT);let n;while(n=walk.nextNode()){const t=n.nodeValue.trim();if(map.has(t)&&!n.parentNode.closest('script,textarea,#gallery'))n.nodeValue=n.nodeValue.replace(t,map.get(t))}
+try{localStorage.setItem('ycl',v)}catch(e){}}
+$('lang').onclick=()=>setLang(1-lang);
+if(!PRESET){let v=0;try{v=+localStorage.getItem('ycl')||0}catch(e){}setLang(1);if(!v)setLang(0)}
+if(PRESET){F.forEach((id,i)=>$(id).value=PRESET.v[i]);if(PRESET.xi)setX(PRESET.xi);lab();if(PRESET.av)setAv(PRESET.av);if(PRESET.bg)setBg(PRESET.bg)}
+try{const g=localStorage.getItem(PRESET?'ycg-obs'+PRESET.v[14]:'ycg');if(g)$('gl').value=g}catch(e){}
+if(PRESET){document.body.classList.add('ov');const i=['cam','panel','screen','card','extra','emote','timer','more'].indexOf(PRESET.mode);$('tabs').children[Math.max(0,i)].click();if(i===6)run(true);if(i===2)end=Date.now()+$('mins').value*60000;connect()}
+const read=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){say('Няма място за запазване.')}};
+const snap=()=>({S,v:F.map(i=>$(i).value)}),load=p=>{if(!p)return;S={...def,...p.S};p.v.forEach((v,i)=>{if(F[i]&&v!==undefined)$(F[i]).value=v});$('xk').onchange&&$('xk').onchange();ui();gallery()};
+if(!PRESET){const auto=read('ycauto');if(auto){const keep=auto.v;load(auto);$('xk').value=keep[F.indexOf('xk')]||$('xk').value}
+const autosave=()=>setTimeout(()=>write('ycauto',snap()));document.addEventListener('input',autosave);document.addEventListener('change',autosave);document.addEventListener('click',e=>{if(!e.target.closest('#wipe'))autosave()});
+const list=()=>{const h=read('ychist')||[];$('hist').replaceChildren(new Option('История на проектите',''),...h.map((p,i)=>new Option(p.n,i)))};list();
+$('psave').onclick=()=>{write('ychist',[{n:new Date().toLocaleString('bg'),...snap()},...(read('ychist')||[])].slice(0,10));list();say('Проектът е запазен.')};
+$('hist').onchange=()=>{if($('hist').value!=='')load((read('ychist')||[])[+$('hist').value])};
+$('gear').onclick=()=>$('tools').hidden=!$('tools').hidden;
+$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>say('Цял екран не е наличен.'));
+let click=!!read('ycclick'),ac;const lab2=()=>$('snd2').textContent='Звуци при бутони: '+(click?'да':'не');lab2();$('snd2').onclick=()=>{click=!click;write('ycclick',click);lab2()};
+document.addEventListener('click',e=>{if(!click||!e.target.closest('button'))return;ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=520;g.gain.value=.05;o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.05)});
+$('share').onclick=async()=>{const c=cols().join(',');$('code').value=c;try{await navigator.clipboard.writeText(c);say('Кодът на темата е копиран.')}catch(e){say('Копирайте кода от полето.')}};
+$('use').onclick=()=>{const m=$('code').value.trim().match(/^(#[0-9a-f]{6}),\s*(#[0-9a-f]{6})$/i);if(!m)return say('Невалиден код.');$('c1').value=m[1];$('c2').value=m[2];S.theme=2;commit();gallery()};
+let armed=0;$('wipe').onclick=()=>{if(Date.now()-armed>4000){armed=Date.now();return say('Натиснете още веднъж, за да изтриете всички запазени настройки.')}['ycs','ycp','ycg','ycauto','ychist','ycsc','ycl','ycclick','yced'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});location.reload()};
+const tips={undo:'Върни назад',redo:'Върни напред',chaos:'Случаен стил',zip:'Свали панелите и картинките в един файл',lang:'Смяна на езика',gear:'Проекти, тема и още',png:'Свали в избрания формат',obs:'Файл за OBS Browser source',mask:'Маска за камерата',over:'Рамка с прозрачен фон',xa:'Действие за избрания шаблон'};Object.entries(tips).forEach(([i,v])=>$(i)&&($(i).title=v))}
+document.querySelectorAll('[data-go]').forEach(e=>e.onclick=()=>{const g=e.dataset.go;$('start').hidden=true;if(g==='all')return;$('tabs').children[+g].click();if(g==='7'){$('find').value='';fill('','Игри');$('xk').onchange()}});
+function previews(){const [a,b]=cols(),img=g=>document.querySelector(`#start nav [data-go="${g}"] img`),k=$('xk').value;
+img('1').src=shot(panels[0]);img('0').src=into(0,()=>{size(1080,1080);draw(ctx,'over')}).toDataURL();
+img('4').src=into(0,()=>{size(800,300);card2(40,70,720,160,a,b);text('Нов последовател',400,122,50,b,640);text('Зрител те последва!',400,185,30,a,640)}).toDataURL();
+$('xk').options.length||fill();$('xk').value='Колело на късмета';img('7').src=into(0,more).toDataURL();$('xk').value=k}
+if(!PRESET)document.fonts.ready.then(previews,previews);
+const openStart=()=>{$('start').hidden=false;previews()};$('back').onclick=()=>{openStart();$('find').value='';fill()};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!PRESET)openStart()});
+$('homeb').onclick=()=>{previews();$('start').hidden=false;$('find').value='';fill()};
+$('tabs').children[7].addEventListener('click',e=>{if(e.isTrusted){$('find').value='';fill()}});
+if(!PRESET)$('start').hidden=false;
+const toast=$('msg');let tm0;new MutationObserver(()=>{toast.classList.toggle('show',!!toast.textContent);clearTimeout(tm0);tm0=setTimeout(()=>toast.classList.remove('show'),6000)}).observe(toast,{childList:true,characterData:true,subtree:true});
+addEventListener('error',()=>say('Нещо се обърка. Затворете и отворете приложението отново.'));addEventListener('unhandledrejection',()=>say('Действието не се получи. Опитайте пак.'));
+// сгъваеми секции
+document.querySelectorAll('#side>div').forEach(box=>{let body=null;[...box.children].forEach(el=>{if(el.tagName==='H2'){const d=document.createElement('details'),sum=document.createElement('summary');d.open=true;sum.textContent=el.textContent;body=document.createElement('div');body.className='f';d.append(sum,body);el.replaceWith(d)}else if(body){const keep=el.className==='g';const w=el;body.append(w)}})});
+// икони
+const ICON=['M4 7h11v10H4zM15 10l5-3v10l-5-3','M4 5h16v5H4zM4 14h16v5H4z','','','M12 3a6 6 0 0 0-6 6v5l-2 3h16l-2-3V9a6 6 0 0 0-6-6zM10 20h4','M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M8 14c2 3 6 3 8 0M9 9v1M15 9v1','M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 7v5l3 3','M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z','M3 5h18v12H3zM8 21h8','M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 11v6M12 7v1','M4 20l4-1 11-11-3-3L5 16zM14 7l3 3'];
+[...$('tabs').children].forEach((b,i)=>b.insertAdjacentHTML('afterbegin',`<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${ICON[i]||''}"/></svg>`));
+ui();(function loop(t){if(tab)other();else{if(cv.height!==1080||cv.width!==1080)cv.width=cv.height=1080;draw(ctx,PRESET?'over':'view',t)}requestAnimationFrame(loop)})(0);
+</script><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script></body></html>
